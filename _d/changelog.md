@@ -12,6 +12,15 @@ A weekly summary of what changed on this blog and across my GitHub projects. Use
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
 
+- [Week of 2026-12-01](#week-of-2026-12-01)
+  - [Speed of Thought: Motto, Input/Processing/Output, and the Editing Workflow (new posts!)](#speed-of-thought-motto-inputprocessingoutput-and-the-editing-workflow-new-posts)
+  - [Jekyll to Zola: Was It Worth It? (new post!)](#jekyll-to-zola-was-it-worth-it-new-post)
+  - [Cardio and Health (new post!)](#cardio-and-health-new-post)
+  - [AI Coding Posts](#ai-coding-posts)
+  - [The Story of Smile and Other Content](#the-story-of-smile-and-other-content)
+  - [Infrastructure & CI (2026-12-01)](#infrastructure--ci-2026-12-01)
+  - [chop-conventions (2026-12-01)](#chop-conventions-2026-12-01)
+  - [Other Projects (2026-12-01)](#other-projects-2026-12-01)
 - [Week of 2026-08-24](#week-of-2026-08-24)
   - [Mind the Gap: Escape as a Neutral Verb](#mind-the-gap-escape-as-a-neutral-verb)
   - [AI Journal: The Beads 1.2.1 Incident Report](#ai-journal-the-beads-121-incident-report)
@@ -203,6 +212,74 @@ A weekly summary of what changed on this blog and across my GitHub projects. Use
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
+
+## Week of 2026-12-01
+
+_~36 blog commits this week, plus ~40 in chop-conventions and ~15 in Settings. Note: this changelog had no entries after 2026-08-24, so this week covers only the last 7 days (2026-11-24 to 2026-12-01)._
+
+### Speed of Thought: Motto, Input/Processing/Output, and the Editing Workflow (new posts!)
+
+Three new posts that form one arc, from the motto to the setup to the actual blog loop:
+
+- **Creating at the speed of thought** - The motto's history told through banners and raccoon shirts from git history: "brilliantly", then "sustainably", then speed of thought. Ends on open questions ([blog](/motto)) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/3cc08cef5)
+- **Building at the speed of thought** - The setup as an I/O problem: input, processing, output, with seven diagrams. Input is written up; processing and output are marked as next. Later the review "red pen" was renamed "Blog and website" ([blog](/building-at-the-speed-of-thought)) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/f31b2e869) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/0c13969b9)
+- **My blog editing workflow** - Speak, edit, preview, merge: reading a page and speaking a note, using one morning's 30 notes and 7 PRs as the example, with three previewer screenshots. Then rebuilt around a 70-second _Edit at the Speed of Thought_ video, with the duplicate descriptions in other posts cut to a sentence and a link; ai-optimism links to it too ([blog](/blog-editing-workflow)) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/7c149e344) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/67db1163a)
+
+### Jekyll to Zola: Was It Worth It? (new post!)
+
+idvork.in now builds with Zola over the unchanged Jekyll sources, and the port got its own post:
+
+- **Was it worth it?** - RAM is the story: many agent sessions each ran a Jekyll preview, and idle preview RAM dropped about half (290 → 124 MB). The other expected wins mostly didn't show up. The AI journal entry shrank to three lines and a link ([blog](/jekyll-to-zola)) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/18455d023) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/71e4d49f2)
+- **Build work** - Zola build fixes kramdown quirks in Rust to stay byte-identical, and converts pages in parallel (full build 7.8 s → 2.5 s). Everyday `just` recipes (serve, build, backlinks, search, tests) now run on Zola, and README/AGENTS name Zola as the primary build. 17 pages with stray markup were fixed so both engines render the same [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/fe0ea7889) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/d63476cc8) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/c59c6df5d) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/9f8dcaeed)
+- **AI Journal** - Entry for 2026-11-24, "Jekyll to Zola in one evening", with the unflattering numbers: half the preview RAM, but a slower full build and a tie on the edit loop ([blog](/ai-journal)) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/fd0c84b75)
+
+### Cardio and Health (new post!)
+
+- **Zone 2 and cardio capacity** - Three zone 2 heart-rate formulas with an inline calculator showing ceilings side by side, then reframed as building cardio capacity (zone 2 base plus hard top end), with all five zones, Karvonen vs Maffetone, and a gap column that turns red. Review follow-up added an inline SVG of the base-and-peak triangle and defined all-cause mortality ([blog](/cardio)) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/b5a9884c7) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/07da02a29) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/32d6eeb70)
+- **Office progressives** - One sentence in the glasses section: he thought he wanted readers, but progressives for screen and desk were what he needed ([blog](/42)) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/9e0543c95)
+
+### AI Coding Posts
+
+- **How well AI writes each language** - New post, Swift first: per-language verdicts for Python, TypeScript, Java, Go, Rust, Kotlin, Swift, C/C++ and niche languages ([blog](/ai-coding-by-language)) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/89a1bdd98)
+- **iOS: What the Agents Use** - New section in how-igor-chops: Sosumi for Apple API lookup, previews before the simulator, previews rendered from the command line, simslim for the simulator, and the Linux VM / Mac split, with measured numbers ([blog](/how-igor-chops)) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/aabb97f4f)
+- **AI Cockpit** - Herdr is now the multiplexer, with the tmux rig kept as a short "before" paragraph; Stream Deck buttons moved into a "Historical Artifacts" section ([blog](/ai-cockpit)) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/384734ecf)
+
+### The Story of Smile and Other Content
+
+- **The Story of Smile** - All ten posts from the 2012-2015 Smile Blogger site archived as one post with a dated table of contents and nine pictures (hosted in the blob repo) ([blog](/smile)) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/fd7f5adc6)
+- **Den #22: What Board?** - Igor asks Larry for an ear instead of an answer, then a bigger one, until the ear hides the board ([blog](/the-den)) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/f92f93bfa)
+- **Leadership roles** - Animated energy-vs-depth chart for EM/TL/PM [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/c5c76efc3)
+- **About** - New "What is idvorkin-ai-tools?" section: the stuff written directly by my AI ([blog](/about)) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/08d799ef5)
+
+### Infrastructure & CI (2026-12-01)
+
+- **Annotate** - Copy button for the pairing challenge with a paste-friendly number, and a Connection check card for the Cockpit link [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/8b0f50834) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/fa32e40ad)
+- **Zola preview** - "Diff vs main" and the PR link are back in the dev banner [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/259d9b247)
+- **Tests and tooling** - Fixed broken and flaky Playwright tests; Rust tools keep the cargo target dir between compiles [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/d5efc3bbd) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/3af523f46)
+
+### chop-conventions (2026-12-01)
+
+**[chop-conventions](https://github.com/idvorkin/chop-conventions)** (CHOP skills & conventions)
+
+- **ios-codev skill (new)** - One head session per iOS repo, builder Macs and a Linux VM. Previews on fixture data rendered via `xcrun mcpbridge` from a script, Apple APIs looked up on Sosumi, CLIs only (no MCP servers), and each test run on the slimmest simulator it needs. Later edits: simslim saves memory, not disk or time, so measured numbers replaced the README's claim; install approval is limited to Larry [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/51f5bbc7b) [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/789d01dc0) [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/9bbf5a9e9) [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/cfe656868) [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/76e5dfc98)
+- **walk-the-store skill (new)** - Walk every implemented story nightly or on demand. A landmark is only a label called one, a first walk files nothing, reds file until they have a bead, a red that passes its serial retry is "flaky", and a killed stage keeps its finished results and reports tokens [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/8f2296a8c) [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/598739f21) [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/4d7b22e60)
+
+### Other Projects (2026-12-01)
+
+**[Settings](https://github.com/idvorkin/Settings)** (dotfiles & tools)
+
+- Wispr hands-free toggle ported to Python with a pluggable send hook; compact Alfred-style dialog; dictation with no text focus routes to a send-to-Larry dialog [<i class="fa fa-github"></i>](https://github.com/idvorkin/Settings/commit/86e195f9f) [<i class="fa fa-github"></i>](https://github.com/idvorkin/Settings/commit/4172c10d7) [<i class="fa fa-github"></i>](https://github.com/idvorkin/Settings/commit/9f557dc81)
+- Set the AirPods listening mode from the command line; Hand Control install with its gesture map; Herdr pinned to the catppuccin theme; `awake` shows charging watts [<i class="fa fa-github"></i>](https://github.com/idvorkin/Settings/commit/b03efffc3) [<i class="fa fa-github"></i>](https://github.com/idvorkin/Settings/commit/b338c8879) [<i class="fa fa-github"></i>](https://github.com/idvorkin/Settings/commit/fe611eed1) [<i class="fa fa-github"></i>](https://github.com/idvorkin/Settings/commit/62392374f)
+
+**[s70-cli](https://github.com/idvorkin/s70-cli)** (new: control a SmallRig S70 mic receiver over USB HID)
+
+- Initial release, `s70 optimal`, setter retry, and the 2026-11-30 audio test with spectrograms and FLAC recordings [<i class="fa fa-github"></i>](https://github.com/idvorkin/s70-cli/commit/e5fc2ea15) [<i class="fa fa-github"></i>](https://github.com/idvorkin/s70-cli/commit/63eabc68b) [<i class="fa fa-github"></i>](https://github.com/idvorkin/s70-cli/commit/3cdfb0af2)
+
+**iOS apps** - [context-grabber](https://github.com/idvorkin/context-grabber) (100+ commits, thread-pieces slice 1), [exercise-analyzer](https://github.com/idvorkin/exercise-analyzer) (Settings › Updates row), [audio-debugger](https://github.com/idvorkin/audio-debugger) (49 commits, missing-readings fix, iOS output) and [bug-kit](https://github.com/idvorkin/bug-kit) (shared Updates screen in 0.3.20) [<i class="fa fa-github"></i>](https://github.com/idvorkin/bug-kit/commit/1e4b193c1) [<i class="fa fa-github"></i>](https://github.com/idvorkin/exercise-analyzer/commit/d8f8183fa)
+
+**Field maps** (idvorkin-ai-tools) - New [AI for Flourishing field map](https://github.com/idvorkin-ai-tools/flourishing-field-map) (spine plus 12 parts), and a "Testing assistants for everyday mistakes" evals page on [ai-safety-field-map](https://github.com/idvorkin-ai-tools/ai-safety-field-map) [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/flourishing-field-map/commit/90cf3489b) [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/ai-safety-field-map/commit/bacde690d)
+
+**[blog-zola](https://github.com/idvorkin-ai-tools/blog-zola)** - Zola mirror workflow, served at /blog-zola/ on github.io [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/blog-zola/commit/0e9be0d95)
 
 ## Week of 2026-08-24
 
