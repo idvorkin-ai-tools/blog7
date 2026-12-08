@@ -12,6 +12,12 @@ A weekly summary of what changed on this blog and across my GitHub projects. Use
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
 
+- [Week of 2026-12-08](#week-of-2026-12-08)
+  - [Smilebox: The 2012 Idea, Finally Working (new page!)](#smilebox-the-2012-idea-finally-working-new-page)
+  - [OSX: Mac Apps I Built](#osx-mac-apps-i-built)
+  - [Infrastructure & CI (2026-12-08)](#infrastructure--ci-2026-12-08)
+  - [chop-conventions (2026-12-08)](#chop-conventions-2026-12-08)
+  - [Other Projects (2026-12-08)](#other-projects-2026-12-08)
 - [Week of 2026-08-24](#week-of-2026-08-24)
   - [Mind the Gap: Escape as a Neutral Verb](#mind-the-gap-escape-as-a-neutral-verb)
   - [AI Journal: The Beads 1.2.1 Incident Report](#ai-journal-the-beads-121-incident-report)
@@ -203,6 +209,78 @@ A weekly summary of what changed on this blog and across my GitHub projects. Use
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
+
+## Week of 2026-12-08
+
+_9 commits to the blog this week, plus activity across 30+ other repos_
+
+### Smilebox: The 2012 Idea, Finally Working (new page!)
+
+A 2012 idea gets rebuilt in one phone conversation ([blog](/smilebox)):
+
+- **Face model swap** - Replaced the old face-api.js stack with MediaPipe Face Landmarker, deleting ~20 legacy model shard files. The page gained a debug panel and a "Smiling!" badge; smile, tap, and your face joins the sample smiles looping in the box. [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/66546e567)
+- **History section** - Walks from the 2012 sketch to "Joy Machines": the email, a week away, the walk. Links the shared Smilebox anyone can add to and The Story of Smile. [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/986e32492) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/10e8560db) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/890d781c6)
+- **AI Optimism tie-in** - New paragraph: on December 1, 2026 I told the page's chat to "update the model running here", and about twenty minutes of talking later it ran on a new face model. Full conversation linked from the PR ([blog](/ai-optimism)). [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/66546e567)
+
+### OSX: Mac Apps I Built
+
+New "Mac apps I built" section at the top of Apps ([blog](/osx#mac-apps-i-built)): IgSnap (screenshots, [writing it beat installing one](/ai-journal#igsnap-writing-my-own-screenshot-app-was-faster-than-installing-one)), Magic Monitor (sleight-of-hand practice mirror with instant replay and hand-following zoom), obs-cli (pan/tilt/zoom an OBSBOT from the terminal), and s70-cli (SmallRig S70 mic noise reduction, gain, and EQ without the phone app). TOC markers also moved to the `-start`/`-end` form. [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/b61d42dbb)
+
+### Infrastructure & CI (2026-12-08)
+
+- **Umami page counts** - Anonymous page counts in self-hosted Umami next to Google Analytics, with the tracker vendored. [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/de15afa82)
+- **First-party visitor id** - Umami has no cookie mode, so a random `umami_vid` id (cookie, localStorage backup) is passed as the Distinct ID to link a browser's sessions. It does nothing off idvork.in or with Do Not Track on. Adds a Playwright e2e spec. [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/73f97ede8)
+
+### chop-conventions (2026-12-08)
+
+**[chop-conventions](https://github.com/idvorkin/chop-conventions)**
+
+- **Type-check everything** - All Python checked with `ty`, every diagnostic fixed, parameters and returns annotated and enforced with ruff `ANN`, last six `type: ignore` comments dropped. [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/385186722) [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/9bf93035c) [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/075175f62)
+- **cost-per-task** - Median API-equivalent dollars per task from transcripts, pricing a lookback so the sliding median isn't clipped. [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/a450dd6ef) [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/a4ecaa863)
+- **ios-codev signing** - Sign with an App Store Connect team key instead of Xcode's Apple ID; the locked-screen signing path is proven (BugKit v0.3.21). [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/091b418e0) [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/b96928385)
+
+### Other Projects (2026-12-08)
+
+**[Settings](https://github.com/idvorkin/Settings)** (dotfiles & tools)
+
+- Karabiner: Stouchi button pad toggles Wispr, Enter, Escape [<i class="fa fa-github"></i>](https://github.com/idvorkin/Settings/commit/d3ee837f7)
+- Wispr send hook can capture what goes with the dictation [<i class="fa fa-github"></i>](https://github.com/idvorkin/Settings/commit/5aa19bcb0)
+
+**[bug-kit](https://github.com/idvorkin/bug-kit)** (Swift debugging kit)
+
+- KeyHelpSheet: every row reachable, as tall as its rows [<i class="fa fa-github"></i>](https://github.com/idvorkin/bug-kit/commit/ad8ba3611)
+- Camera FrameSampler gets its own trace window name and no 16.7 ms budget [<i class="fa fa-github"></i>](https://github.com/idvorkin/bug-kit/commit/b4876be4b)
+- Inbox monitor fixes and VoiceKit microphone picker work [<i class="fa fa-github"></i>](https://github.com/idvorkin/bug-kit/commit/6961e48c0)
+
+**[context-grabber](https://github.com/idvorkin/context-grabber)** (many commits)
+
+- A link to one chat lands on it in place, never closing Chat [<i class="fa fa-github"></i>](https://github.com/idvorkin/context-grabber/commit/281ca3e22)
+
+**[exercise-analyzer](https://github.com/idvorkin/exercise-analyzer)**
+
+- Camera-frame tracing to the Cockpit's collector, on by default [<i class="fa fa-github"></i>](https://github.com/idvorkin/exercise-analyzer/commit/f20ac7151)
+- Watch motion records every workout, with an off switch in Settings [<i class="fa fa-github"></i>](https://github.com/idvorkin/exercise-analyzer/commit/b8a2df96c)
+- Trim end no longer aborts in Health's permission check [<i class="fa fa-github"></i>](https://github.com/idvorkin/exercise-analyzer/commit/aa20eca4a)
+
+**[audio-debugger](https://github.com/idvorkin/audio-debugger)**
+
+- Adopts BugKit's shared key table and help sheet; iOS builds stamp commit count as build number [<i class="fa fa-github"></i>](https://github.com/idvorkin/audio-debugger/commit/99c1e7c90) [<i class="fa fa-github"></i>](https://github.com/idvorkin/audio-debugger/commit/cf7fc7070)
+
+**[Handy](https://github.com/idvorkin/Handy)** (speech-to-text fork)
+
+- Faster macOS mute through CoreAudio, WASAPI buffer fallback, transcribe-cpp 0.5.2 [<i class="fa fa-github"></i>](https://github.com/idvorkin/Handy/commit/ac669351b) [<i class="fa fa-github"></i>](https://github.com/idvorkin/Handy/commit/81acb85cc)
+
+**[smilebox-box](https://github.com/idvorkin-ai-tools/smilebox-box)** (the shared Smilebox backend)
+
+- Group smiles by face so the slideshow mixes people; country flag per smile; optional guest sign-in; performance telemetry [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/smilebox-box/commit/54be880ff) [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/smilebox-box/commit/8daeb400e) [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/smilebox-box/commit/7fab484e7)
+
+**[blob](https://github.com/idvorkin/blob)**, **[tony_tesla](https://github.com/idvorkin/tony_tesla)**, **[handy-recorder](https://github.com/idvorkin/handy-recorder)**
+
+- blob: twelve generated sample smiles for the Smilebox page [<i class="fa fa-github"></i>](https://github.com/idvorkin/blob/commit/f86344d85)
+- tony_tesla: require modal>=1.2 [<i class="fa fa-github"></i>](https://github.com/idvorkin/tony_tesla/commit/1524e1529)
+- handy-recorder: crate 0.1.2 [<i class="fa fa-github"></i>](https://github.com/idvorkin/handy-recorder/commit/1a4892669)
+
+---
 
 ## Week of 2026-08-24
 
