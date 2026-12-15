@@ -12,6 +12,13 @@ A weekly summary of what changed on this blog and across my GitHub projects. Use
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
 
+- [Week of 2026-12-15](#week-of-2026-12-15)
+  - [The Den: Strips #25–27, Video, and a Share Button](#the-den-strips-2527-video-and-a-share-button)
+  - [Sublime States: Books and a Going-Deeper Section](#sublime-states-books-and-a-going-deeper-section)
+  - [AI Training: RLVR Book Pointer](#ai-training-rlvr-book-pointer)
+  - [Infrastructure & CI (2026-12-15)](#infrastructure--ci-2026-12-15)
+  - [chop-conventions (2026-12-15)](#chop-conventions-2026-12-15)
+  - [Other Projects (2026-12-15)](#other-projects-2026-12-15)
 - [Week of 2026-08-24](#week-of-2026-08-24)
   - [Mind the Gap: Escape as a Neutral Verb](#mind-the-gap-escape-as-a-neutral-verb)
   - [AI Journal: The Beads 1.2.1 Incident Report](#ai-journal-the-beads-121-incident-report)
@@ -203,6 +210,79 @@ A weekly summary of what changed on this blog and across my GitHub projects. Use
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
+
+## Week of 2026-12-15
+
+_7 commits this week on the blog (plus chop-conventions, BugKit and app-repo activity across both orgs)_
+
+### The Den: Strips #25–27, Video, and a Share Button
+
+Three new strips land at the top of [/the-den](/the-den): #25 "One Tap", #26 "Over", and #27 "I Am Now" ([blog](/the-den)) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/cd782e7eb). The same commit adds strips #23 and #24 to the page via `den_strip.html` includes, plus their panel images and `_data/den.json` entries.
+
+- **Den #27 video with in-betweens** - the strip gets a 26.8 s, 360p video built from per-panel prompt/mix JSON (`p1`–`p4b`), with in-between frames; the video itself lives in the blob repo ([blog](/the-den)) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/28f6dde31)
+- **Share button in the strip viewer** - full-size mode now has a Share button; the viewer JS, `den_viewer.html` include, `den-video.ts`, and the unit and Playwright e2e tests all changed ([blog](/the-den)) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/e4cfd9aee)
+
+### Sublime States: Books and a Going-Deeper Section
+
+- **Anālayo's Compassion and Emptiness** - a new "Going deeper" section on [/sublime](/sublime#going-deeper) points to Bhikkhu Anālayo's _Compassion and Emptiness in Early Buddhist Meditation_ (it traces the sublime states back to the early discourses and shows how boundless compassion opens into emptiness meditation), the free PDF, and a chapter-by-chapter field-map explainer [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/fd32f6af6)
+- **Inline Amazon links and book cards** - the opening paragraph now links _Joy on Demand_ and _Search Inside Yourself_ inline, with `amazon.html` cards for both, and a card for the Anālayo book [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/42bcf5634)
+
+### AI Training: RLVR Book Pointer
+
+**[/ai-training](/ai-training)** - a new paragraph in the reading list points to Kian Kyars' book _Reinforcement Learning from Verifiable Rewards_ (training on checkable rewards from math, code, proofs, tools and agent environments), with the chapter on turning checks into training signal as the entry point: how a pass/fail checker becomes the reward a model learns from. [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/dab38be29)
+
+### Infrastructure & CI (2026-12-15)
+
+- **Skill weekly refresh** - the blog's `skill/` docs (ENTRY, INDEXED, OPINIONS, TOOLS, VOICE) refreshed through cd782e7 [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/c76353019)
+
+### chop-conventions (2026-12-15)
+
+**[chop-conventions](https://github.com/idvorkin/chop-conventions)** (shared CHOP skills & conventions)
+
+- **ios-codev: one `just` recipe vocabulary for every app** - a new `recipes.md` defines the shared recipe names (`fmt`, `lint`, `test-full`, `test-sim`, `device`) so every iOS app answers the same commands; follow-up fixes corrected the checklist's ota/logs rows and shim args, and aligned the doc tables [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/dd9547047) ([PR #288](https://github.com/idvorkin/chop-conventions/pull/288))
+- **ios-codev: build and pipeline steps go to the trace viewer** - every repo sends its build and pipeline steps as spans; the section matches what context-grabber #1783 landed, and the viewer host was swapped for a placeholder in review, then restored at Igor's request [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/6396e95ac) ([PR #287](https://github.com/idvorkin/chop-conventions/pull/287))
+
+### Other Projects (2026-12-15)
+
+**[context-grabber](https://github.com/idvorkin/context-grabber)** (iOS app)
+
+- On-my-devices page: what is installed where and how long after merge (stories 1983, 1984) [<i class="fa fa-github"></i>](https://github.com/idvorkin/context-grabber/commit/66f8c854d)
+- Spans: installs are readable (offers apart, failures red, one trace per attempt, real durations) [<i class="fa fa-github"></i>](https://github.com/idvorkin/context-grabber/commit/7614b508e); a yes/no tag is sent as `boolValue` so the collector stops refusing whole reports [<i class="fa fa-github"></i>](https://github.com/idvorkin/context-grabber/commit/ca86143b8); only a run whose PR is merged or closed owns the bead's top span [<i class="fa fa-github"></i>](https://github.com/idvorkin/context-grabber/commit/c168a1015)
+- Shared recipe vocabulary adopted [<i class="fa fa-github"></i>](https://github.com/idvorkin/context-grabber/commit/5396b7808); whiteboard keeps a renamed board's name through relaunch [<i class="fa fa-github"></i>](https://github.com/idvorkin/context-grabber/commit/aeba871b4); ThinkACard 0.3.17 drill Order menu lists the server's deals [<i class="fa fa-github"></i>](https://github.com/idvorkin/context-grabber/commit/642c505bc); BugKit 0.4.20 [<i class="fa fa-github"></i>](https://github.com/idvorkin/context-grabber/commit/da9d320e3)
+
+**[bug-kit](https://github.com/idvorkin/bug-kit)** (bug reporting for iOS/Mac apps)
+
+- `BugKit.start`: one call at launch for the hand-wired setup [<i class="fa fa-github"></i>](https://github.com/idvorkin/bug-kit/commit/0f6746cbc); `BugKitCamera`, the camera feed the Mac apps share [<i class="fa fa-github"></i>](https://github.com/idvorkin/bug-kit/commit/29dfba939)
+- `ota-watch.sh` publishes each app's main after its merges [<i class="fa fa-github"></i>](https://github.com/idvorkin/bug-kit/commit/bda061610), and posts failed publishes only [<i class="fa fa-github"></i>](https://github.com/idvorkin/bug-kit/commit/9567a9b25)
+- Reports iCloud confirmed are pruned after 30 days [<i class="fa fa-github"></i>](https://github.com/idvorkin/bug-kit/commit/a75094454); Updates offers main's builds only (bug-0fb) [<i class="fa fa-github"></i>](https://github.com/idvorkin/bug-kit/commit/ca79c7632); install taps are judged individually with a Safari fallback [<i class="fa fa-github"></i>](https://github.com/idvorkin/bug-kit/commit/b5ee50f78); a CloudKit `start()` during an in-flight delivery is no longer lost [<i class="fa fa-github"></i>](https://github.com/idvorkin/bug-kit/commit/2f3a35991)
+
+**[exercise-analyzer](https://github.com/idvorkin/exercise-analyzer)** (workout recording app)
+
+- Story 104: a recording cut off before its set was saved comes back as a recovered set [<i class="fa fa-github"></i>](https://github.com/idvorkin/exercise-analyzer/commit/fe34eaf6d); no segment is deleted before every one is safe elsewhere [<i class="fa fa-github"></i>](https://github.com/idvorkin/exercise-analyzer/commit/59feb702f); the phone's UDID moved to a gitignored local file [<i class="fa fa-github"></i>](https://github.com/idvorkin/exercise-analyzer/commit/6ffc7050c); BugKit 0.4.20 [<i class="fa fa-github"></i>](https://github.com/idvorkin/exercise-analyzer/commit/ca05abfa9)
+
+**[audio-debugger](https://github.com/idvorkin/audio-debugger)** (audio capture debugging)
+
+- Silence detector fixes: one arrival timestamp per buffer so a lock wait can't fake a stall [<i class="fa fa-github"></i>](https://github.com/idvorkin/audio-debugger/commit/0a9625943), buffers that resume all zero count as silence [<i class="fa fa-github"></i>](https://github.com/idvorkin/audio-debugger/commit/b6a718984); `just ota` publishes over the air [<i class="fa fa-github"></i>](https://github.com/idvorkin/audio-debugger/commit/b7e91f84f); BugKit 0.4.20 [<i class="fa fa-github"></i>](https://github.com/idvorkin/audio-debugger/commit/3a62047b3)
+
+**[kludge-cli](https://github.com/idvorkin/kludge-cli)** (keyboard flashing tool)
+
+- Documents the S70's second PID (0x0220) and how to flash past Karabiner [<i class="fa fa-github"></i>](https://github.com/idvorkin/kludge-cli/commit/c9ccad7da); stops Karabiner's agents for the write and reports the real open error [<i class="fa fa-github"></i>](https://github.com/idvorkin/kludge-cli/commit/697f73ac6)
+
+**[compassion-emptiness-field-map](https://github.com/idvorkin-ai-tools/compassion-emptiness-field-map)** (explainer)
+
+- Spine plus 8 chapter explainers with models, diagrams and paragraph-by-paragraph folds [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/compassion-emptiness-field-map/commit/3fcbc69ef); v2 rewrites every page from the book [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/compassion-emptiness-field-map/commit/364d7d42d); Arc 4 adds the four boundless states from Brasington's _Love, Compassion, Joy, Equanimity_ [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/compassion-emptiness-field-map/commit/5793385fe)
+
+**[flourishing-field-map](https://github.com/idvorkin-ai-tools/flourishing-field-map)** (explainer)
+
+- "What's new (Dec 2026)" update page linked from the home page [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/flourishing-field-map/commit/f2ae838fc)
+
+**[blob](https://github.com/idvorkin/blob)** (image/video hosting)
+
+- Den #27 "I Am Now" video [<i class="fa fa-github"></i>](https://github.com/idvorkin/blob/commit/c11d44c39)
+
+**[idvorkin-ai-tools.github.io](https://github.com/idvorkin-ai-tools/idvorkin-ai-tools.github.io)** (explainer index)
+
+- Compassion and Emptiness card on the index [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/idvorkin-ai-tools.github.io/commit/0b1f65e47); search index now rebuilds hourly so new explainer pages show up within the hour [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/idvorkin-ai-tools.github.io/commit/9e55083f0)
 
 ## Week of 2026-08-24
 
