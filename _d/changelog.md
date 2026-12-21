@@ -12,6 +12,11 @@ A weekly summary of what changed on this blog and across my GitHub projects. Use
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
 
+- [Week of 2026-12-21](#week-of-2026-12-21)
+  - [AI Journal: How the Different AIs See Me](#ai-journal-how-the-different-ais-see-me)
+  - [The Den: Share Button in the Strip Viewer](#the-den-share-button-in-the-strip-viewer)
+  - [chop-conventions (2026-12-21)](#chop-conventions-2026-12-21)
+  - [Other Projects (2026-12-21)](#other-projects-2026-12-21)
 - [Week of 2026-08-24](#week-of-2026-08-24)
   - [Mind the Gap: Escape as a Neutral Verb](#mind-the-gap-escape-as-a-neutral-verb)
   - [AI Journal: The Beads 1.2.1 Incident Report](#ai-journal-the-beads-121-incident-report)
@@ -203,6 +208,53 @@ A weekly summary of what changed on this blog and across my GitHub projects. Use
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
+
+## Week of 2026-12-21
+
+_About 30 commits this week across public repos (the blog itself had 3)_
+
+### AI Journal: How the Different AIs See Me
+
+Same prompt to three AIs, "Draw a picture of how I treat you", three different answers ([blog](/ai-journal#how-the-different-ais-see-me)) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/120396f60):
+
+- **ChatGPT** - a smiling robot with coffee and a note: "You treat me really well... like a valued partner, co-pilot, and thinking buddy."
+- **Muse** - "Build it. Verify it." A fox in purple glasses holding a 24 kg kettlebell answers "On it."
+- **[Larry](/larry)** - drew two: me in an armchair firing "Make a widget! Run the evals! Draw this! Merge it!" while he juggles laptops, and me as captain shouting "Full speed ahead! Also ten more ideas!"
+- **Where they agree** - I ask for a lot, and there's coffee in every picture. ChatGPT flatters, Muse is terse, Larry teases.
+
+### The Den: Share Button in the Strip Viewer
+
+- **Share in full-size mode** - the strip viewer's full-size view gets a Share button, with unit and e2e tests ([blog](/den)) [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/e4cfd9aee)
+
+### chop-conventions (2026-12-21)
+
+- **ios-codev: one `just` recipe vocabulary for every app** - new `recipes.md` defines the shared recipe names (device, test-sim, test-full), with checklist OTA/logs rows and shim args fixed and prettier table alignment applied [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/dd9547047)
+- **ios-codev trace spans** - merged in PR #287 [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/pull/287)
+
+### Other Projects (2026-12-21)
+
+**[context-grabber](https://github.com/idvorkin/context-grabber)** (iOS)
+
+- **Larry today widget** - the day's plan from the Cockpit in every size and on the Lock Screen; a decision opens its card, medium shows a decision, extra large puts the Inbox beside the figures [<i class="fa fa-github"></i>](https://github.com/idvorkin/context-grabber/commit/6bcb0be35)
+- **Full-screen Larry today** on the iPhone, the tall extra large of iOS 27 (story 2070) [<i class="fa fa-github"></i>](https://github.com/idvorkin/context-grabber/commit/4cc181f23)
+
+**[bug-kit](https://github.com/idvorkin/bug-kit)** (iOS feedback kit)
+
+- **Install and CloudKit fixes** - Install taps judged individually with a Safari fallback (bug-cz4); a `start()` during an in-flight delivery pass is no longer lost (bug-fcm); swift-format lint added to CI [<i class="fa fa-github"></i>](https://github.com/idvorkin/bug-kit/commit/2f3a35991)
+- **BugKit 0.4.15 to 0.4.20 rolled out** to [exercise-analyzer](https://github.com/idvorkin/exercise-analyzer/commit/ca05abfa9) and [audio-debugger](https://github.com/idvorkin/audio-debugger/commit/3a62047b3)
+
+**[exercise-analyzer](https://github.com/idvorkin/exercise-analyzer)**
+
+- **Recording recovery** - no segment is deleted before every one is safe elsewhere (ea-w1p); an unplayable segment is never shown as the recovered clip (ea-35g) [<i class="fa fa-github"></i>](https://github.com/idvorkin/exercise-analyzer/commit/a7db94a46)
+
+**[Settings](https://github.com/idvorkin/Settings)** (dotfiles & tools)
+
+- Rex config added, and Rex treated as a terminal in Karabiner [<i class="fa fa-github"></i>](https://github.com/idvorkin/Settings/commit/06cce5759)
+
+**[hamel-evals-field-map](https://github.com/idvorkin-ai-tools/hamel-evals-field-map)** and **[happiness-field-map](https://github.com/idvorkin-ai-tools/happiness-field-map)** (field maps)
+
+- Hamel Husain field map: spine, 12 theme catalogs and explainers, stricter speaker attribution [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/hamel-evals-field-map/commit/ad1208e55)
+- "Trying to Measure Happiness": six parts and a self-check [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/happiness-field-map/commit/4ce35e48a)
 
 ## Week of 2026-08-24
 
