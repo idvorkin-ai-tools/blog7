@@ -12,6 +12,15 @@ A weekly summary of what changed on this blog and across my GitHub projects. Use
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
 
+- [Week of 2026-12-28](#week-of-2026-12-28)
+  - [Attention: TikTok's Levers, Borrowed on Purpose (new post!)](#attention-tiktoks-levers-borrowed-on-purpose-new-post)
+  - [What's Left in Engineering?](#whats-left-in-engineering)
+  - [Anxiety: Zooming Out in Time](#anxiety-zooming-out-in-time)
+  - [New Pages: Jev, Desire Paths, iOS Agents](#new-pages-jev-desire-paths-ios-agents)
+  - [Content Clean-Up: One Home Per Idea](#content-clean-up-one-home-per-idea)
+  - [Infrastructure & CI (2026-12-28)](#infrastructure--ci-2026-12-28)
+  - [chop-conventions (2026-12-28)](#chop-conventions-2026-12-28)
+  - [Other Projects (2026-12-28)](#other-projects-2026-12-28)
 - [Week of 2026-08-24](#week-of-2026-08-24)
   - [Mind the Gap: Escape as a Neutral Verb](#mind-the-gap-escape-as-a-neutral-verb)
   - [AI Journal: The Beads 1.2.1 Incident Report](#ai-journal-the-beads-121-incident-report)
@@ -203,6 +212,90 @@ A weekly summary of what changed on this blog and across my GitHub projects. Use
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
+
+## Week of 2026-12-28
+
+_178 commits this week_
+
+### Attention: TikTok's Levers, Borrowed on Purpose (new post!)
+
+**[/manipulating-attention](/manipulating-attention)** — "Manipulating Attention for Fun and Profit" opens with TikTok for 9 hours against meditation for 2 minutes. The argument: TikTok wins because it puts you in flow, so the question becomes whether you can borrow its levers on purpose. Sections: [why TikTok works](/manipulating-attention#why-tiktok-works), [TikTok's levers and which to borrow](/manipulating-attention#tiktoks-levers-and-which-ones-i-can-borrow), [one model: fit the task to your energy](/manipulating-attention#one-model-fit-the-task-to-your-energy) (load and flow), [three rooms](/manipulating-attention#three-rooms), [the won't-touch list](/manipulating-attention#the-wont-touch-list), and [how it goes wrong](/manipulating-attention#how-it-goes-wrong). Later commits added Wordle's limit, GitHub's streak, Boris Cherny on the TikTok feel, and moved vibing into [an appendix](/manipulating-attention#appendix-vibing-got-there-by-accident). [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/091ae1848)
+
+**[/creating-at-the-speed-of-thought](/creating-at-the-speed-of-thought)** — the sibling draft was renamed from "building" to "creating" and grew an [Input / Processing / Output](/creating-at-the-speed-of-thought#input) structure under "fewest bytes in, fewest bytes out". It says output is about managing attention, and ends with an appendix mapping the ideas behind it and three flowcharts. [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/71f44462d)
+
+### What's Left in Engineering?
+
+**[/whats-left](/whats-left)** — 16 commits reshaped the post into two jobs: [articulate what should be built, then iterate](/whats-left#job-1-articulate-what-should-be-built-then-iterate), and [make sure it's right](/whats-left#job-2-make-sure-its-right). Job 2 brings in the resistor and the multimeter as an analogy for assessment becoming the bottleneck, and ties "correct by construction" to [what architecture was always for](/whats-left#this-is-what-architecture-was-always-for). There is an [appendix of other people's articulations](/whats-left#appendix-other-peoples-articulations), Boris Cherny first, plus December quotes from Kun Chen and Steve Yegge. [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/8a0a17bb7)
+
+### Anxiety: Zooming Out in Time
+
+**[/anxiety](/anxiety)** — new interactive and animated pieces for [the gap between control and influence](/anxiety#the-gap-control-vs-influence), [how your view shrinks](/anxiety#how-your-view-shrinks) and [zooming out](/anxiety#zooming-out): a slider that shows a spike in a larger time frame, one problem shown as anticipated, as it was, and in context. The felt raccoon in its dark cloud became the link picture. [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/46c7d8fa0)
+
+**[/caring-vs-mattering](/caring-vs-mattering)** (new page) — the caring-vs-mattering section split out of anxiety into its own page. Caring is your subjective emotional intensity; mattering is the objective analog, and the brain assumes they're equal. Worked examples: [the parking spot](/caring-vs-mattering#the-parking-spot), [your kid's bedtime](/caring-vs-mattering#your-kids-bedtime), and [helping others assess how much things matter](/caring-vs-mattering#helping-others-assess-how-much-things-matter). [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/5cbc21c73)
+
+### New Pages: Jev, Desire Paths, iOS Agents
+
+- **[/jev](/jev)** — "Cool Ways to Use Jev, an AI That Only Judges": a vision model, run on frames, answers one yes/no question (can you see any of the hidden card?) to check a card-change practice. The first test on 38 frames from four moves got 20 of 20 right on card changes, with the question fixed before scoring. Sections cover [two kinds of intelligence](/jev#two-kinds-of-intelligence), [where else a judge is enough](/jev#where-else-is-a-judge-enough), and [when not to use it](/jev#when-not-to-use-it). [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/b360d27b0)
+- **[/desire-paths](/desire-paths)** — pulled out of /product into its own page: pave where people walk, with [the campus that waited](/desire-paths#the-campus-that-waited), Twitter's @mentions and hashtags, and Steve Yegge's hallucination squatting. [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/61dc1ff6a)
+- **[/ios-agents](/ios-agents)** — what the agents that build my iOS apps use, a kit written down once in the ios-codev skill. Every piece is a command an agent runs and reads, not an MCP server.
+- **[/mac-enabling-environment](/mac-enabling-environment)** — tools regrouped as Sees, Acts and Signals; Live Control sees the screen, Hand Control sees hands. [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/f689fa8c9)
+
+### Content Clean-Up: One Home Per Idea
+
+A sweep that deleted duplicated or stale material and pointed pages at the one that owns each idea:
+
+- **Taken down:** [/nurture](/nurture), a March 2023 GPT-4 demo page. [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/d38fb8177)
+- **Moved:** delegation lives in [/delegate](/delegate) and the three lies in [/resistance](/resistance); compassion is owned by [/curious](/curious); the nurses study is told once, in [/spiritual-health](/spiritual-health); tax thresholds live in [/taxes](/taxes); /money opens with the point of money and puts and calls move to [/stock-concentration](/stock-concentration).
+- **Trimmed:** /how-igor-chops keeps only today's setup, /ai lists every AI post, /operating-manual drops old calendars, and a sunset pasted from August 2023 was removed from two trip pages. [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/2c5d5ca7e)
+- **Facts:** 22 corrections Igor approved, across 14 posts. [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/49ea77b8c)
+- **Small items:** the Den got [#30, Waiting on You](/the-den); [/affirmations](/affirmations) can be said with the sign of the cross; Humane Tracker is marked retired.
+
+### Infrastructure & CI (2026-12-28)
+
+- **Comments and Talk** — the comments bar can ride a loader that is not a page, Review and Send stay per page, answers in Chat have Copy, and Talk records as soon as the microphone opens. "Send + next" sends and listens again. [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/de321591d)
+- **Page chat** is cards now: a question, its short answer, and follow-ups inside, with Larry's Markdown drawn properly. [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/c942f82b6)
+- **PR checks** — every Jev call asks for zero data retention, and the automatic Claude review of pull requests was removed. [<i class="fa fa-github"></i>](https://github.com/idvorkin/idvorkin.github.io/commit/737c91e8d)
+
+### chop-conventions (2026-12-28)
+
+**[chop-conventions](https://github.com/idvorkin/chop-conventions)** (shared CHOP skills & conventions)
+
+- The ios-codev skill got its night-session update (PR #319), and a gemini-openrouter change landed (PR #324). [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/58a0fdf6a)
+- The call-larry retro now says where focus jumped and hands on what isn't closed. [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/3a7b24448)
+- Tripwire: a hidden macOS port list reports "couldn't read", not 0 ports. [<i class="fa fa-github"></i>](https://github.com/idvorkin/chop-conventions/commit/fd9892f96)
+
+### Other Projects (2026-12-28)
+
+**[Settings](https://github.com/idvorkin/Settings)** (dotfiles & tools)
+
+- Dropped tmux, and added claude-swap for switching between Claude accounts. [<i class="fa fa-github"></i>](https://github.com/idvorkin/Settings/commit/e6709780a)
+
+**[bug-kit](https://github.com/idvorkin/bug-kit)** and **[audio-debugger](https://github.com/idvorkin/audio-debugger)** (macOS debugging tools)
+
+- bug-kit: apps can name words Apple Speech should expect, and with several windows a report opens in the one in use. [<i class="fa fa-github"></i>](https://github.com/idvorkin/bug-kit/commit/338f4609c)
+- audio-debugger: BugKit 0.4.25, and Wispr Flow dictations in the README. [<i class="fa fa-github"></i>](https://github.com/idvorkin/audio-debugger/commit/965f50db3)
+
+**[browser-tab-helper](https://github.com/idvorkin/browser-tab-helper)** (browser extension)
+
+- The icon is Larry the raccoon waving; page chat shows question cards; a Comment click always says what happened. [<i class="fa fa-github"></i>](https://github.com/idvorkin/browser-tab-helper/commit/b0876d1b2)
+
+**Small apps** — a December cleanup of unused code and docs, plus small fixes:
+
+- [tax-calculator](https://github.com/idvorkin/tax-calculator): 2026 figures and corrected gains tax. [<i class="fa fa-github"></i>](https://github.com/idvorkin/tax-calculator/commit/d692fa056)
+- [mathflash](https://github.com/idvorkin/mathflash): saves answers and fixes division questions. [<i class="fa fa-github"></i>](https://github.com/idvorkin/mathflash/commit/12efb0e84)
+- [how-long-since-ai](https://github.com/idvorkin/how-long-since-ai): works offline and rejects impossible dates. [<i class="fa fa-github"></i>](https://github.com/idvorkin/how-long-since-ai/commit/d0782b3f6)
+- [monitor-explainer](https://github.com/idvorkin/monitor-explainer): monitors stay in place when one is removed. [<i class="fa fa-github"></i>](https://github.com/idvorkin/monitor-explainer/commit/442779c40)
+- [yabai](https://github.com/idvorkin/yabai): macOS 27 gesture fix and startup logging. [<i class="fa fa-github"></i>](https://github.com/idvorkin/yabai/commit/c6a7f66ce)
+- [igor-timer](https://github.com/idvorkin/igor-timer), [igor-breathe](https://github.com/idvorkin/igor-breathe), [lcd-timer](https://github.com/idvorkin/lcd-timer), [religion-evolution-explorer](https://github.com/idvorkin/religion-evolution-explorer), [j20-cli](https://github.com/idvorkin/j20-cli): timer, breathing-pattern, keypad and timeline fixes, and a J20 ring viewer.
+
+**[idvorkin-ai-tools](https://github.com/idvorkin-ai-tools)** (AI-written explainers and field maps)
+
+- [ai-papers-2026-field-map](https://github.com/idvorkin-ai-tools/ai-papers-2026-field-map): all 154 papers read to the end and scored twice, ranked by the average. [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/ai-papers-2026-field-map/commit/e591f673f)
+- [3d-printing-field-map](https://github.com/idvorkin-ai-tools/3d-printing-field-map): mechanisms (springs, magnets, gears, clips, hinges) and what the card case taught. [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/3d-printing-field-map/commit/48549c013)
+- [voice-care-explainer](https://github.com/idvorkin-ai-tools/voice-care-explainer): why a straw helps, with an animation, and a trimmed 1,400-word main path. [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/voice-care-explainer/commit/22e92c9c1)
+- [scandinavia-2026](https://github.com/idvorkin-ai-tools/scandinavia-2026): Explainer Atlas listing sixty essays. [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/scandinavia-2026/commit/acc039ae6)
+- [idvorkin-ai-tools.github.io](https://github.com/idvorkin-ai-tools/idvorkin-ai-tools.github.io): front-page cards for four new explainers and the voice fingerprinting explainer. [<i class="fa fa-github"></i>](https://github.com/idvorkin-ai-tools/idvorkin-ai-tools.github.io/commit/df0e1bebd)
+- About 40 further field-map and explainer repos got small updates this week.
 
 ## Week of 2026-08-24
 
