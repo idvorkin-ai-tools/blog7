@@ -64,6 +64,32 @@ export function diffButton(prUrl?: string): HTMLButtonElement {
   return btn;
 }
 
+const LIVE_SITE = "https://idvork.in";
+
+/** Banner link to this page on the live site. A page that isn't there yet says so, and is no link. */
+export function liveLink(path: string): HTMLAnchorElement {
+  const a = document.createElement("a");
+  a.id = "dev-live-link";
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.href = LIVE_SITE + path;
+  a.textContent = "Live ↗";
+  a.title = "This page on idvork.in";
+  a.style.cssText =
+    "display:inline-block;background:#0b5ed7;color:#fff;border-radius:4px;padding:1px 8px;text-decoration:none;";
+  // GitHub Pages lets any site read its answer. No answer (offline) leaves the link.
+  fetch(a.href, { method: "HEAD" })
+    .then((res) => {
+      if (res.status !== 404) return;
+      a.removeAttribute("href");
+      a.textContent = "Not live yet";
+      a.title = "No such page on idvork.in yet";
+      a.style.background = "#444c56";
+    })
+    .catch(() => {});
+  return a;
+}
+
 type AnnotateApi = { enabled: () => boolean; set: (on: boolean) => void };
 
 /** Live on/off switch the private annotate tool (assets/js/annotate.js) exposes on post pages. */
@@ -168,6 +194,8 @@ export function initDevInfo(): void {
       devInfoElement.appendChild(document.createTextNode(" | "));
       devInfoElement.appendChild(diffBtn);
     }
+    devInfoElement.appendChild(document.createTextNode(" | "));
+    devInfoElement.appendChild(liveLink(window.location.pathname));
     const annotate = annotateApi();
     if (annotate) {
       devInfoElement.appendChild(document.createTextNode(" | "));

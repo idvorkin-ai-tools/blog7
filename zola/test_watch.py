@@ -246,3 +246,28 @@ def test_a_pull_request_opened_later_shows_without_a_save(tmp_path: Path, python
         p.until("its rebuild", lambda: p.rebuilds() == ["pull request 1297"])
     finally:
         stop(p)
+
+
+def test_another_branch_drops_the_old_pull_request(tmp_path: Path, python: str):
+    """2027-01-02: the preview of a merged post went on with a new branch, and its bar
+    still linked the merged pull request."""
+    site = small_site(tmp_path)
+    write(site / "_d/one.md", post("/one", "PR {{ site.data.git.pr_number }}."))
+    gh = tmp_path / "bin/gh"
+    write(gh, '#!/bin/sh\ncase "$*" in *next-post*) ;; *) echo 1320 ;; esac\n')
+    gh.chmod(0o755)
+    p = Preview(
+        tmp_path,
+        python,
+        BRANCH="",
+        PR_NUMBER="",
+        PATH=f"{gh.parent}:{os.environ['PATH']}",
+    )
+    try:
+        p.shows("/one", "PR 1320.")
+        subprocess.run(
+            ["git", "checkout", "-q", "-b", "next-post"], cwd=site, check=True
+        )
+        p.shows("/one", "PR .")
+    finally:
+        stop(p)

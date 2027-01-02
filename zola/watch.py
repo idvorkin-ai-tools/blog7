@@ -249,38 +249,50 @@ def search_index() -> None:
         print(f"pagefind failed (see {log}); serving without search", flush=True)
 
 
+BRANCH_EVERY_S = 5
+
+
 class DevBanner:
     """The banner's changed pages and PR, and main's copy for its diff
     (diff_base.py). The changed pages are re-read before every build, so the
     first save of a post shows its "Diff vs main"; the PR is looked up off
     the rebuild path (a gh call costs about a rebuild), once a minute until
-    one turns up, and then `found` is called so a build shows it at once."""
+    one turns up, and then `found` is called so a build shows it at once. On a
+    switch to another branch the number goes, and the look starts again."""
 
     def __init__(self, src: Path, found: Callable[[str], None]):
         self.src = src
         self.found = found
-        self.branch = (
-            os.environ.get("BRANCH")
-            or diff_base.git(src, "rev-parse", "--abbrev-ref", "HEAD").strip()
-            or "unknown"
-        )
+        self.branch = self._branch()
         self.pr = (
             int(os.environ["PR_NUMBER"])
             if os.environ.get("PR_NUMBER", "").isdigit()
             else None
         )
         self.base = diff_base.BaseSite(build.WORK / "diff-base", HERE)
-        if self.pr is None and self.branch not in diff_base.NO_DIFF:
-            threading.Thread(target=self._find_pr, daemon=True).start()
+        threading.Thread(target=self._find_pr, daemon=True).start()
+
+    def _branch(self) -> str:
+        return (
+            os.environ.get("BRANCH")
+            or diff_base.git(self.src, "rev-parse", "--abbrev-ref", "HEAD").strip()
+            or "unknown"
+        )
 
     def _find_pr(self) -> None:
-        # ponytail: polls until a PR appears, then stops; a PR closed or
-        # replaced mid-preview keeps the old number until a restart.
-        while self.pr is None:
-            self.pr = diff_base.pr_number(self.src, self.branch)
+        # ponytail: a PR closed or merged while its branch stays keeps its
+        # number until a restart.
+        while True:
             if self.pr is None:
-                time.sleep(60)
-        self.found(f"pull request {self.pr}")
+                self.pr = diff_base.pr_number(self.src, self.branch)
+                if self.pr is not None:
+                    self.found(f"pull request {self.pr}")
+            for _ in range(60 // BRANCH_EVERY_S):
+                time.sleep(BRANCH_EVERY_S)
+                if (now := self._branch()) != self.branch:
+                    self.branch, self.pr = now, None
+                    self.found(f"branch {now}")
+                    break
 
     def build(self, cache: convert.Cache) -> dict:
         sha, pages = diff_base.changed(self.src, self.branch)
