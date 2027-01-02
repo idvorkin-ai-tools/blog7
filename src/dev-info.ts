@@ -57,7 +57,10 @@ export function diffButton(prUrl?: string): HTMLButtonElement {
   btn.onclick = async () => {
     btn.disabled = true;
     const { toggleRichDiff } = await import("./rich-diff");
-    render(await toggleRichDiff(prUrl));
+    const on = await toggleRichDiff(prUrl);
+    render(on);
+    // In the address, so a refresh, or the preview's own reload after an edit, comes back to the same view.
+    window.history.replaceState(window.history.state, "", diffAddress(window.location, on));
     btn.disabled = false;
   };
   render(false);
@@ -118,6 +121,16 @@ export function commentsButton(api: AnnotateApi): HTMLButtonElement {
   return btn;
 }
 
+/** The page's address with the diff view on or off; the other parameters and the section stay. */
+export function diffAddress(loc: Pick<Location, "pathname" | "search" | "hash">, on: boolean): string {
+  const query = new URLSearchParams(loc.search || "");
+  if (on) query.set("diff", "1");
+  else query.delete("diff");
+  const search = query.toString();
+  const hash = loc.hash === "#diff" ? "" : loc.hash || "";
+  return loc.pathname + (search ? `?${search}` : "") + hash;
+}
+
 /** `?diff=1` or `#diff` on a preview URL opens the page with the rich diff already on. */
 export function wantsDiffOnLoad(loc: Pick<Location, "search" | "hash">): boolean {
   return new URLSearchParams(loc.search || "").get("diff") === "1" || loc.hash === "#diff";
@@ -144,10 +157,8 @@ export function initDevInfo(): void {
     const devInfoElement = document.createElement("div");
     devInfoElement.id = "dev-info-banner";
     devInfoElement.style.cssText = `
-      position: fixed;
-      top: 60px;
-      left: 0;
-      right: 0;
+      position: sticky;
+      top: 0;
       background-color: #2c2c2c;
       color: white;
       padding: 8px 16px;
@@ -201,12 +212,12 @@ export function initDevInfo(): void {
       devInfoElement.appendChild(document.createTextNode(" | "));
       devInfoElement.appendChild(commentsButton(annotate));
     }
-    document.body.appendChild(devInfoElement);
+    // First in the page and sticky: it takes its own room, so it never covers the menu, however many lines it has.
+    document.body.prepend(devInfoElement);
+    // The contents list on the right sticks to the top too: start it below the bar.
+    const toc = document.querySelector<HTMLElement>("#right-sidebar .sticky-top");
+    if (toc) toc.style.top = `${devInfoElement.offsetHeight}px`;
     // Same path as a click, so the button's pressed state stays in sync.
     if (diffBtn && wantsDiffOnLoad(window.location)) diffBtn.click();
-
-    // Adjust body padding to account for the banner
-    const currentPaddingTop = Number.parseInt(window.getComputedStyle(document.body).paddingTop) || 0;
-    document.body.style.paddingTop = `${currentPaddingTop + 40}px`;
   }
 }
