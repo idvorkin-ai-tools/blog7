@@ -57,7 +57,10 @@ export function diffButton(prUrl?: string): HTMLButtonElement {
   btn.onclick = async () => {
     btn.disabled = true;
     const { toggleRichDiff } = await import("./rich-diff");
-    render(await toggleRichDiff(prUrl));
+    const on = await toggleRichDiff(prUrl);
+    render(on);
+    // In the address, so a refresh, or the preview's own reload after an edit, comes back to the same view.
+    window.history.replaceState(window.history.state, "", diffAddress(window.location, on));
     btn.disabled = false;
   };
   render(false);
@@ -116,6 +119,16 @@ export function commentsButton(api: AnnotateApi): HTMLButtonElement {
   };
   render();
   return btn;
+}
+
+/** The page's address with the diff view on or off; the other parameters and the section stay. */
+export function diffAddress(loc: Pick<Location, "pathname" | "search" | "hash">, on: boolean): string {
+  const query = new URLSearchParams(loc.search || "");
+  if (on) query.set("diff", "1");
+  else query.delete("diff");
+  const search = query.toString();
+  const hash = loc.hash === "#diff" ? "" : loc.hash || "";
+  return loc.pathname + (search ? `?${search}` : "") + hash;
 }
 
 /** `?diff=1` or `#diff` on a preview URL opens the page with the rich diff already on. */

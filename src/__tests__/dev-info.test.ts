@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  diffAddress,
   diffButton,
   getChangedPages,
   getCurrentPR,
@@ -35,6 +36,7 @@ describe("dev-info", () => {
   afterEach(() => {
     window.location = originalLocation;
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
   });
 
   describe("isDevServer", () => {
@@ -193,6 +195,8 @@ describe("dev-info", () => {
 
   describe("diffButton", () => {
     it("is icon-only and flips its tooltip and pressed state between diff and exit", async () => {
+      window.location = { pathname: "/foo", search: "", hash: "" } as Location;
+      vi.spyOn(window.history, "replaceState").mockImplementation(() => {});
       const btn = diffButton();
       expect(btn.textContent?.trim()).toBe("");
       expect(btn.getAttribute("aria-label")).toBe("Diff vs main");
@@ -252,6 +256,23 @@ describe("dev-info", () => {
         expect(richDiff.on).toBe(true);
       },
     );
+
+    it("keeps the view in the address, so a refresh comes back to it", async () => {
+      const address = vi.spyOn(window.history, "replaceState").mockImplementation(() => {});
+      load({ search: "?annotate=1" });
+      toggle().click();
+      await vi.waitFor(() => expect(address).toHaveBeenLastCalledWith(null, "", "/foo?annotate=1&diff=1"));
+      await vi.waitFor(() => expect(toggle().disabled).toBe(false));
+      toggle().click();
+      await vi.waitFor(() => expect(address).toHaveBeenLastCalledWith(null, "", "/foo?annotate=1"));
+    });
+
+    it("changes only the diff part of the address", () => {
+      const at = (search: string, hash: string) => ({ pathname: "/foo", search, hash });
+      expect(diffAddress(at("", "#water"), true)).toBe("/foo?diff=1#water");
+      expect(diffAddress(at("?diff=1", "#water"), false)).toBe("/foo#water");
+      expect(diffAddress(at("", "#diff"), false)).toBe("/foo");
+    });
 
     it("leaves the diff off without the param", async () => {
       load({});
