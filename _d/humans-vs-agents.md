@@ -11,7 +11,7 @@ redirect_from:
 ai_default_image: true
 ---
 
-When it comes to AI, doomers expect a boom and [bloomers](https://knowledge.wharton.upenn.edu/article/embracing-ai-are-you-a-doomer-gloomer-zoomer-or-bloomer/) expect a bloom. I'm a bloomer: incredibly optimistic, and talking to agents all day. So maybe you shouldn't trust me.
+Doomers expect the world to go boom. [Bloomers](https://knowledge.wharton.upenn.edu/article/embracing-ai-are-you-a-doomer-gloomer-zoomer-or-bloomer/) expect it to bloom. I'm a bloomer: incredibly optimistic about AI, and talking to agents all day. So maybe you shouldn't trust me.
 
 {% include ai-slop.html percent="95" %}
 
