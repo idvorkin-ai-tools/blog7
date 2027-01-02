@@ -97,6 +97,8 @@ That picture is the whole model. The rest of this post walks it in three parts: 
 
 I wrote about why this matters to me in [AI lets you create at the speed of thought](/ai-optimism#ai-lets-you-create-at-the-speed-of-thought), and about where the phrase came from in [my motto](/motto). The tools live in [the AI Cockpit](/ai-cockpit) and [How Igor CHOPs](/how-igor-chops).
 
+All of this works because I already know how to code. Where I don't know what I'm doing, like 3D printing, I'm [the vibe novice](/vibe-novice).
+
 ## Input
 
 ### Hardware
@@ -469,7 +471,7 @@ Out:
 
 - **[The cockpit](/ai-cockpit#why-you-need-a-cockpit):** the agents are fine, it's the human interface that's the bottleneck.
 - **[Rich diff](/blog-editing-workflow#the-previewer):** an edit comes back as the real page, with the changes marked on it.
-- **[Explainers](/explainers#ai-makes-explainers-critically-necessary):** AI builds faster than I can follow, so I ask it to explain what it built.
+- **[Explainers](/explainers#ai-makes-explainers-critically-necessary):** AI builds faster than I can follow, so I ask it to explain what it built. That's [vibe explaining](/explainers#vibe-explaining).
 
 My attention:
 

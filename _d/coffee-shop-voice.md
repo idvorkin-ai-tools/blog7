@@ -7,6 +7,7 @@ imagefeatureblob: blog/igor-mic-clip-glasses.webp
 tags:
   - ai
   - how igor chops
+  - creating at the speed of thought
 ---
 
 I talk to my agents on a [voice call](/creating-at-the-speed-of-thought#two-channels-at-once), but <del>in a coffee shop [I can't use voice](/how-igor-chops#the-coffee-shop)</del> I finally solved this problem. It's really two problems: the noise, and the other people. They need different fixes.
