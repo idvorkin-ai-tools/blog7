@@ -46,3 +46,10 @@ elif [ -n "${BACKLINKS:-}" ]; then
   # rm first: the staged copy is a hard link to the source checkout's file.
   rm -f "$OUT/back-links.json" && cp "$WORK/bbl/back-links.json" "$OUT/back-links.json"
 fi
+# Explainers and other pages that live in repos of their own. Not part of
+# $WORK's copy, which compare.sh holds to what build_back_links.py writes.
+if [ -n "${BACKLINKS:-}" ]; then
+  saved=()
+  [ "$BACKLINKS" != cached ] || saved=(--saved)
+  "$HERE/outside_pages.py" "$OUT" "$OUT/back-links.json" ${saved[@]+"${saved[@]}"}
+fi

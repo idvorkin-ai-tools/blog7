@@ -8,7 +8,7 @@
  * Creates HTML for a backlink
  */
 export function MakeBackLinkHTML(url_info: IURLInfo) {
-  const title_href = `<a href=${url_info.url}>${url_info.title}</a>`;
+  const title_href = `<a href="${url_info.url}">${url_info.title}</a>`;
   const class_link = "link-box description truncate-css";
   const output = `
 <div>

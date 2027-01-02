@@ -109,7 +109,7 @@ All of them [by question](https://idvorkin-ai-tools.github.io/), or [by subject,
 - **[Activation-Energy Games](https://activation-energy-game.surge.sh/)**: short games about willpower, and why [starting is the hard part](/activation).
 - **[Staying Afloat](/staying-afloat)**: a felt raccoon floats on balloons (sleep, friends) and sinks on weights (pain, debt).
 
-The newest is [Talking to my agents in a noisy coffee shop](/coffee-shop-mics): hear my voice through three mics at once, and switch in the middle of a word.
+The newest is [Talking to my agents in a noisy coffee shop](https://idvork.in/mic-comparison-explainer/): hear my voice through three mics at once, and switch in the middle of a word.
 
 Not on that list yet: [Monitor Explainer](https://monitor-explorer.surge.sh/), [How Long Since AI](https://idvorkin-how-long-since-ai.surge.sh/) and [Religion Evolution Explorer](https://religion-evolution-explorer.surge.sh/).
 

@@ -22,7 +22,7 @@ describe("Shared Utility Functions", () => {
   describe("MakeBackLinkHTML", () => {
     it("should generate correct HTML for a backlink", () => {
       const urlInfo: IURLInfo = {
-        url: "https://example.com",
+        url: "https://example.com/",
         title: "Example Page",
         description: "This is an example page",
         file_path: "example.md",
@@ -34,7 +34,8 @@ describe("Shared Utility Functions", () => {
       };
 
       const result = MakeBackLinkHTML(urlInfo);
-      expect(result).toContain("<a href=https://example.com>Example Page</a>");
+      // Quoted: without quotes, jQuery reads a last "/" as the end of an empty <a/>.
+      expect(result).toContain('<a href="https://example.com/">Example Page</a>');
       expect(result).toContain('class="link-box description truncate-css"');
       expect(result).toContain('<span class="link-description"> This is an example page <span>');
     });

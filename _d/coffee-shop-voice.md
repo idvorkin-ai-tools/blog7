@@ -2,6 +2,8 @@
 layout: post
 title: "Voice Calls in a Coffee Shop: Two Problems, Not One"
 permalink: /coffee-shop-voice
+redirect_from:
+  - /coffee-shop-mics
 excerpt: "I talk to my agents on a voice call, and I finally solved doing it in a coffee shop. It's really two problems: the noise, and the other people."
 imagefeatureblob: blog/igor-mic-clip-glasses.webp
 tags:
@@ -11,6 +13,8 @@ tags:
 ---
 
 I talk to my agents on a [voice call](/creating-at-the-speed-of-thought#two-channels-at-once), but <del>in a coffee shop [I can't use voice](/how-igor-chops#the-coffee-shop)</del> I finally solved this problem. It's really two problems: the noise, and the other people. They need different fixes.
+
+**Hear it first:** [Talking to my agents in a noisy coffee shop](https://idvork.in/mic-comparison-explainer/) plays one sentence through three mics, recorded at the same moment. Switch microphones in the middle of a word, and see how I measured them.
 
 {% include blob_image_float_right.html src="blog/igor-mic-clip-glasses.webp" alt="Igor in rainbow glasses with a red 3D printed clip on the arm, holding a small white microphone beside the cheek" %}
 
@@ -35,13 +39,7 @@ Here's the design: the longest arm should put the mic 5.5 cm from my mouth. In t
 
 One more thing that helps my ears, not the mic: background music. It's nice being able to have it playing while I'm on the call, and it helps deal with some of the background noise. It plays quietly in my AirPods, under the call.
 
-I'm a little obsessed with this, so I built [Audio Debugger](https://github.com/idvorkin/audio-debugger) to record all my mics at once and score them:
-
-<img src="https://github.com/idvorkin/blob/raw/master/blog/audio-debugger-mic-compare.webp" alt="Audio Debugger comparing four mics recorded at once: S70 on USB scores 100, the MacBook Air mic 97, AirPods 95 with 7 dropouts, and Private Mic 85 with 23, above their waveforms and spectrum" style="max-width:100%;height:auto;border-radius:4px;" />
-
-The mic on my glasses (the S70) won with no dropouts. My AirPods were the loudest over the noise, but they dropped bits of speech and lose everything above 12 kHz. This was at home, with nobody else talking, so it says nothing yet about problem two.
-
-Then I did it in the coffee shop. My wireless mic scored 94 of 100, and my laptop's own mic 47. [Talking to my agents in a noisy coffee shop](/coffee-shop-mics) lets you switch between three of my mics in the middle of a word, and shows how to try it with yours.
+Then I recorded all my mics at once in the coffee shop, with [Audio Debugger](https://github.com/idvorkin/audio-debugger), the app I built for this. My wireless mic scored 94 of 100, and my laptop's own mic 47. [Hear them yourself](https://idvork.in/mic-comparison-explainer/).
 
 ## What I've tried: software
 
