@@ -95,7 +95,7 @@ It's growing back already. Right after the clean-up, 216 tests added up to 28.9 
 
 **The iPhone app didn't.** Four simulators now run where one ran before, on the same Mac, and the added-up time went _up_. By our count, sharing one app start between tests and rewriting seven slow ones saved about 6 minutes, and 84 new tests added 27.
 
-Is running side by side cheating? It needed no new machine, and Igor gets his answer in two hours instead of six. But it takes 15 GB of memory and a third of the Mac's processors, and every step needs as much again. The garden grows on, and at some point the Mac is full. So it buys time to weed. It doesn't weed. Igor put it more plainly when he saw these numbers: "that means you didn't solve the problem." He's right. The 240 tests from the list come next. At 25 seconds each they'd take about 100 minutes off the 357. That's a good start, and it still leaves most of it.
+Is running side by side cheating? It needed no new machine, and Igor gets his answer in two hours instead of six. But it takes 15 GB of memory and a third of the Mac's processors, and every step needs as much again. The garden grows on, and at some point the Mac is full. So it buys time to weed. It doesn't weed. Igor put it more plainly when he saw these numbers: "that means you didn't solve the problem." He's right. The 240 tests from the list come next. They take 73 of the 357 minutes, and their quicker replacements will need about 10 of those. That's a good start, and it still leaves most of it.
 
 ### How long one test takes
 
