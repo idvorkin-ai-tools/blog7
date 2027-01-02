@@ -19,15 +19,17 @@ Here are the arguments I keep having: it drinks the rivers dry, raises the power
 
 {% include alert.html content="My AI did the research, and it's Claude, made by Anthropic. That's one of the companies people are complaining about, so follow the links." style="info" %}
 
-| The complaint                 | Where it stands in January 2027                            |
-| ----------------------------- | ---------------------------------------------------------- |
-| It drinks our water           | **Mostly wrong**, but it can be right in one town          |
-| It raises our power bills     | **Partly right**: tiny per question, real on one big grid  |
-| It takes our jobs             | **Nobody knows yet**; worst signs are for beginners        |
-| It was trained on stolen work | **Partly right**: taken without asking, yes; illegal, open |
-| It fills the world with slop  | **Partly right**                                           |
-| It makes us think less        | **Partly right**: depends on who does the work             |
-| You can't trust it with keys  | **Right**                                                  |
+| The complaint                  | Where it stands in January 2027                            |
+| ------------------------------ | ---------------------------------------------------------- |
+| It drinks our water            | **Mostly wrong**, but it can be right in one town          |
+| It raises our power bills      | **Partly right**: tiny per question, real on one big grid  |
+| It takes our jobs              | **Nobody knows yet**; worst signs are for beginners        |
+| It was trained on stolen work  | **Partly right**: taken without asking, yes; illegal, open |
+| It fills the world with slop   | **Partly right**                                           |
+| It makes us think less         | **Partly right**: depends on who does the work             |
+| It'll run out of training data | **Maybe for public text**; there are other ways to learn   |
+| It's just a stochastic parrot  | **Hard to believe now**, though it still makes things up   |
+| You can't trust it with keys   | **Right**                                                  |
 
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
@@ -38,6 +40,8 @@ Here are the arguments I keep having: it drinks the rivers dry, raises the power
 - [Stolen work](#stolen-work)
 - [Slop](#slop)
 - [Thinking less](#thinking-less)
+- [Running out of data](#running-out-of-data)
+- [Just a parrot](#just-a-parrot)
 - [Trusting agents](#trusting-agents)
 
 <!-- vim-markdown-toc-end -->
@@ -104,6 +108,20 @@ But sludge took somebody an afternoon to write, and slop takes a second.
 Another study found the same split the other way around: students who used AI as a tutor [still knew more a week later](https://arxiv.org/abs/2607.08849), and the gain faded for those who let it write for them.
 
 This is the one I watch in myself. [The struggle was the point](/ai-faq#am-i-outsourcing-my-thinking).
+
+## Running out of data
+
+**For public text, it could be soon.** The best-known estimate is from 2024. It says AI will have used up everything people have written in public [between 2026 and 2032](https://epoch.ai/blog/will-we-run-out-of-data-limits-of-llm-scaling-based-on-human-generated-data).
+
+**That isn't the same as being stuck.** The same people list three ways on: text made by AI, learning from things that aren't text, and getting more out of what's there. They also say AI-made text was only shown to help reliably in narrow areas like math and coding. And doesn't AI go bad if it eats its own output? It does if that replaces the human writing. If you [keep the human writing in the mix](https://arxiv.org/abs/2404.01413), it doesn't.
+
+## Just a parrot
+
+**The phrase is from a 2021 paper.** It said a language model stitches words together from what it has seen, ["without any reference to meaning: a stochastic parrot"](https://doi.org/10.1145/3442188.3445922).
+
+**Parrots don't do new math.** In May, a model from OpenAI [disproved a conjecture by Erdős](https://openai.com/index/model-disproves-discrete-geometry-conjecture/) that had stood since 1946, and outside mathematicians checked the proof. It wasn't a model built for math. To be fair, it combined ideas people already had, and it [got there only half of the time](https://www.understandingai.org/p/openais-milestone-math-breakthrough).
+
+**It does still make things up.** When Anthropic looked inside its own model, it found it [planning its rhymes ahead](https://www.anthropic.com/research/tracing-thoughts-language-model), which isn't parroting. It also found it inventing steps to get to an answer it couldn't work out.
 
 ## Trusting agents
 
