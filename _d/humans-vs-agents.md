@@ -48,6 +48,8 @@ Here are the arguments I keep having: it drinks the rivers dry, raises the power
 
 **Per question it's drops.** Google measured its typical Gemini text question at [0.26 mL](https://arxiv.org/abs/2508.15734), about five drops. I used to say half a liter per question on [my own AI page](/ai-faq#what-about-ais-environmental-impact). That was wrong: the study it comes from says half a liter for [10 to 50 answers](https://arxiv.org/abs/2304.03271), and that was GPT-3.
 
+**Isn't it a closed system?** I thought so too, and half of it is. The water that touches the computers can go round and round. But then the heat has to leave the building, and the cheap way is a [cooling tower that evaporates water](https://arxiv.org/abs/2603.02705). That water's gone. You can skip the evaporating: Microsoft has a design where the loop is [filled once, when it's built](https://www.microsoft.com/en-us/microsoft-cloud/blog/2024/12/09/sustainable-by-design-next-generation-datacenters-consume-zero-water-for-cooling/). It takes more electricity, and many power plants use water too.
+
 **For the whole US it's small.** All data centers, AI or not, used 17.4 billion gallons themselves in 2023, and their power plants another 211 billion. Together that's [under 1% of the country's water](https://www2.itif.org/2026-data-centers-water.pdf).
 
 **For one town it can be a lot.** Of 65 data centers, the smallest took 270 gallons a day and the biggest [3.9 million](https://pacinst.org/wp-content/uploads/2026/09/Issue-Brief_AI-Data-Centers-2026_Final.pdf). Three quarters of what they all took was drinking water. If the big one's in your dry county, the national average is no comfort.
@@ -67,6 +69,8 @@ Here are the arguments I keep having: it drinks the rivers dry, raises the power
 **Beginners are the worry.** In jobs AI can do, workers aged 22 to 25 are [19% below](https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf) where they'd be if they had kept up with their peers in other jobs. Companies aren't firing them, they just don't hire them. The authors are careful: they call these "early, descriptive indicators", not proof that AI did it.
 
 If it's true, it's the worst one on this page. Nobody becomes an expert without being a beginner first.
+
+**What's left for me?** There's some chance no jobs are left. But as long as there are jobs, I'm pretty sure I'll have one. If the agent writes the code, two things stay mine: saying what should be built, and making sure it's right. I wrote that up in [What's Left in Engineering?](/whats-left) It's how an old hand sees it, and a beginner may not get the chance to learn either one.
 
 ## Stolen work
 
