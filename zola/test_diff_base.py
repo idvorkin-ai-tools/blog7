@@ -56,6 +56,13 @@ def test_every_way_to_write_a_permalink(repo: Path, written: str):
     assert diff_base.changed(repo, "feature")[1] == [("_d/new.md", "/new")]
 
 
+def test_a_family_journal_page_has_its_number_as_address(repo: Path):
+    p = repo / "_ig66/871.md"
+    p.parent.mkdir()
+    p.write_text("---\ntitle: T\nweek: 871\n---\ntext\n")
+    assert diff_base.changed(repo, "feature")[1] == [("_ig66/871.md", "/ig66/871")]
+
+
 def test_main_lists_nothing(repo: Path):
     post(repo, "_d/edit.md", "/edit", "changed")
     assert diff_base.changed(repo, "main") == (None, [])
