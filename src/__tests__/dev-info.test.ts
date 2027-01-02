@@ -138,6 +138,14 @@ describe("dev-info", () => {
       expect(text).toBe("mimo-envs | #933 | Changed: /foo | | Live ↗");
     });
 
+    it("takes its own room above the page, so it can't cover the menu", () => {
+      document.body.innerHTML = "<nav></nav>";
+      initDevInfo();
+      expect(document.body.firstElementChild).toBe(banner());
+      expect(banner().style.position).toBe("sticky");
+      expect(document.body.style.paddingTop).toBe("");
+    });
+
     it("folds a long list of changed pages behind its count", () => {
       const pages = Array.from({ length: 40 }, (_, i) => `/page-${i}`);
       (window as any).__GIT_CHANGED__ = pages;

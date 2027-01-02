@@ -434,10 +434,8 @@ function Lt() {
   if (console.log("Dev info - Branch:", e, "PR:", t, "Port:", n), (e || t) && n !== "80" && n !== "443") {
     const o = document.createElement("div");
     o.id = "dev-info-banner", o.style.cssText = `
-      position: fixed;
-      top: 60px;
-      left: 0;
-      right: 0;
+      position: sticky;
+      top: 0;
       background-color: #2c2c2c;
       color: white;
       padding: 8px 16px;
@@ -464,9 +462,9 @@ function Lt() {
     let s;
     _t(window.location.pathname, i) && (s = xt(t ? `https://github.com/idvorkin/idvorkin.github.io/pull/${t}` : void 0), o.appendChild(document.createTextNode(" | ")), o.appendChild(s)), o.appendChild(document.createTextNode(" | ")), o.appendChild(kt(window.location.pathname));
     const a = $t();
-    a && (o.appendChild(document.createTextNode(" | ")), o.appendChild(Et(a))), document.body.appendChild(o), s && Ct(window.location) && s.click();
-    const l = Number.parseInt(window.getComputedStyle(document.body).paddingTop) || 0;
-    document.body.style.paddingTop = `${l + 40}px`;
+    a && (o.appendChild(document.createTextNode(" | ")), o.appendChild(Et(a))), document.body.prepend(o);
+    const l = document.querySelector("#right-sidebar .sticky-top");
+    l && (l.style.top = `${o.offsetHeight}px`), s && Ct(window.location) && s.click();
   }
 }
 const ae = {
