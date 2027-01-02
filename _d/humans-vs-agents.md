@@ -1,0 +1,101 @@
+---
+layout: post
+title: "Humans vs Agents: Which Complaints Hold Up?"
+permalink: /humans-vs-agents
+tags:
+  - ai
+  - versus agents
+redirect_from:
+  - /ai-complaints
+  - /against-ai
+ai_default_image: true
+---
+
+People tell me AI is drinking the rivers dry, raising their power bill, and taking their kid's first job. I use agents all day, so I'm the last person to trust on this. I figured water was debunked and didn't know about the rest, so I had my AI look each one up. Water mostly falls apart. Several of the others don't.
+
+{% include ai-slop.html percent="95" %}
+
+{% include alert.html content="My AI did the research, and it's Claude, made by Anthropic. That's one of the companies people are complaining about, so follow the links." style="info" %}
+
+| The complaint                 | Where it stands in January 2027                            |
+| ----------------------------- | ---------------------------------------------------------- |
+| It drinks our water           | **Mostly wrong**, but it can be right in one town          |
+| It raises our power bills     | **Partly right**: tiny per question, real on one big grid  |
+| It takes our jobs             | **Nobody knows yet**; worst signs are for beginners        |
+| It was trained on stolen work | **Partly right**: taken without asking, yes; illegal, open |
+| It fills the world with slop  | **Partly right**                                           |
+| It makes us think less        | **Partly right**: depends on who does the work             |
+| You can't trust it with keys  | **Right**                                                  |
+
+<!-- prettier-ignore-start -->
+<!-- vim-markdown-toc-start -->
+
+- [Water](#water)
+- [Electricity](#electricity)
+- [Jobs](#jobs)
+- [Stolen work](#stolen-work)
+- [Slop](#slop)
+- [Thinking less](#thinking-less)
+- [Trusting agents](#trusting-agents)
+- [Where I land](#where-i-land)
+
+<!-- vim-markdown-toc-end -->
+<!-- prettier-ignore-end -->
+
+## Water
+
+**Per question it's drops.** Google measured its typical Gemini text question at [0.26 mL](https://arxiv.org/abs/2508.15734), about five drops. I used to say half a liter per question on [my own AI page](/ai-faq#what-about-ais-environmental-impact). That was wrong: the study it comes from says half a liter for [10 to 50 answers](https://arxiv.org/abs/2304.03271), and that was GPT-3.
+
+**For the whole US it's small.** All data centers, AI or not, used 17.4 billion gallons themselves in 2023, and their power plants another 211 billion. Together that's [under 1% of the country's water](https://www2.itif.org/2026-data-centers-water.pdf).
+
+**For one town it can be a lot.** Of 65 data centers, the smallest took 270 gallons a day and the biggest [3.9 million](https://pacinst.org/wp-content/uploads/2026/09/Issue-Brief_AI-Data-Centers-2026_Final.pdf). Three quarters of what they all took was drinking water. If the big one's in your dry county, the national average is no comfort.
+
+## Electricity
+
+**Per question, small again:** 0.24 Wh, less than [nine seconds of TV](https://arxiv.org/abs/2508.15734). Agents that work for an hour use far more than one question does.
+
+**All together, it's growing fast.** Data centers used [17% more electricity in 2025](https://www.iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions), when everything together grew 3%.
+
+**Bills depend on where you live.** On PJM, the biggest US grid, the independent monitor puts $6.3 billion of a $16.4 billion yearly cost down to data centers. Its president [says](https://www.industrialinfo.com/iirenergy/industry-news/article/report-data-centers-create-about-us63-billion-in-electric-costs-for-pjm-customers--360334) "This is a cost being imposed on all customers in the PJM footprint." Outside PJM, a study of [what drives electricity rates](https://www.ethree.com/wp-content/uploads/2026/05/Understanding-the-Drivers-of-Rising-Electricity-Rates-and-the-Role-of-Data-Centers_E3-2026.pdf) didn't find the same.
+
+## Jobs
+
+**Mass layoffs from AI haven't shown up.** Yale keeps a tracker, and in December it [said](https://budgetlab.yale.edu/research/tracking-impact-ai-labor-market) "Measures of AI usage show no connection to changes in employment or unemployment."
+
+**Beginners are the worry.** In jobs AI can do, workers aged 22 to 25 are [19% below](https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf) where they'd be if they had kept up with their peers in other jobs. Companies aren't firing them, they just don't hire them. The authors are careful: they call these "early, descriptive indicators", not proof that AI did it.
+
+If it's true, it's the worst one on this page. Nobody becomes an expert without being a beginner first.
+
+## Stolen work
+
+**They didn't ask.** That part is simply true. Anthropic downloaded over seven million pirated books. A judge said training on books was fair use, but [keeping the pirated ones wasn't](https://storage.courtlistener.com/recap/gov.uscourts.cand.434709/gov.uscourts.cand.434709.231.0_4.pdf), and the company settled for $1.5 billion, [about $3,000 a book](https://www.npr.org/2025/09/05/nx-s1-5529404/anthropic-settlement-authors-copyright-ai).
+
+**Whether training itself is legal is still open.** No US appeals court has ruled on it for the kind of AI I use, as far as I could find.
+
+My take hasn't moved: I don't know, I try to credit people, and I pay creators directly when I can.
+
+## Slop
+
+**There's a lot of it, and it isn't most of the web.** Pew looked at 10,000 pages in July, and [10% showed significant signs of AI writing](https://www.pewresearch.org/data-labs/2026/08/20/how-much-of-the-internet-is-written-with-ai/). Tools that spot AI make mistakes, and AI-written doesn't have to mean bad.
+
+**Somebody has to read it.** The people behind curl, which is in nearly everything, stopped paying for bug reports because the fake ones buried them: ["Not even one in twenty was real."](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/)
+
+[Human sludge](/ai-faq#ai-slop-vs-human-sludge) was here first. But sludge took somebody an afternoon to write, and slop takes a second.
+
+## Thinking less
+
+**It depends on who does the work.** High school students who practiced math with plain GPT-4 did 48% better while they had it. When it was taken away, they did [17% worse than students who never had it](https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/). A version that gave hints and not answers mostly avoided that.
+
+Another study found the same split the other way around: students who used AI as a tutor [still knew more a week later](https://arxiv.org/abs/2607.08849), and the gain faded for those who let it write for them.
+
+This is the one I watch in myself. [The struggle was the point](/ai-faq#am-i-outsourcing-my-thinking).
+
+## Trusting agents
+
+**This complaint is right.** An agent can't reliably tell my orders from a stranger's text on a page it reads. In a public contest, [all 13 top models were fooled](https://arxiv.org/abs/2603.15714), between 0.5% and 8.5% of the time. Britain's cyber agency says this kind of attack ["may never be totally mitigated"](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection).
+
+That's why I think [Apple's scariest dialog](/apple-vs-agents) is right to scare me. [Amazon's reason](/amazon-vs-agents#whats-in-it-for-amazon) for blocking my agent is this one too, with its own interests on top.
+
+## Where I land
+
+I'm still using agents all day. But I'd stop arguing about the glass of water. The better questions are who pays for the power lines, who hires the beginners, who pays the writers, and who holds the keys.

@@ -136,9 +136,9 @@ The [Situational Awareness](https://situational-awareness.ai/) essays argue AGI 
 
 ### What about AI's environmental impact?
 
-Each ChatGPT query uses ~500ml of water. Sounds scary until you compare: one toilet flush = 12 queries, one shower = 120 queries, one pound of beef = 14,000 queries. Efficiency is [improving](https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference) - Microsoft launched [zero-water cooling](https://www.microsoft.com/en-us/microsoft-cloud/blog/2024/12/09/sustainable-by-design-next-generation-datacenters-consume-zero-water-for-cooling/).
+I used to say here that each ChatGPT query uses 500 ml of water. That was wrong: the study said half a liter for [10 to 50 answers](https://arxiv.org/abs/2304.03271), and newer models use far less. Google measures [about five drops](https://arxiv.org/abs/2508.15734) per question.
 
-But can you "waste" water? It's a closed system - water evaporates and returns as rain. The real issue: [2/3 of new data centers](https://www.brookings.edu/articles/ai-data-centers-and-water/) are in water-stressed areas. It's not about using water - it's using the _wrong water in the wrong place_.
+The water question that's left is where the data centers stand: [2/3 of new ones](https://www.brookings.edu/articles/ai-data-centers-and-water/) are in water-stressed areas. It's the _wrong water in the wrong place_. Power bills are a better complaint. See [Humans vs Agents](/humans-vs-agents) for both, and five more.
 
 ## Hot Takes
 
