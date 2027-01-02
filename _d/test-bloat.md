@@ -23,8 +23,8 @@ Tests are a garden: somebody has to keep weeding. This is what I found when I st
   - [It waits for a clock](#it-waits-for-a-clock)
   - [It spends its time getting ready](#it-spends-its-time-getting-ready)
 - [Faster, or only side by side?](#faster-or-only-side-by-side)
-  - [How long one test takes](#how-long-one-test-takes)
 - [Keep weeding](#keep-weeding)
+- [Grow fewer weeds](#grow-fewer-weeds)
 - [Break it before you trust it](#break-it-before-you-trust-it)
 
 <!-- vim-markdown-toc-end -->
@@ -32,15 +32,45 @@ Tests are a garden: somebody has to keep weeding. This is what I found when I st
 
 ## How fast it grows
 
-| Tests in the code     | Sep 1 | Nov 1 | Dec 1 | Dec 15 | Jan 2 |
-| --------------------- | ----- | ----- | ----- | ------ | ----- |
-| Igor's dashboard      | 1,670 | 3,108 | 4,553 | 5,038  | 7,270 |
-| iPhone app, no screen | 0     | 680   | 3,052 | 3,736  | 7,261 |
-| iPhone app, on screen | 0     | 47    | 207   | 283    | 883   |
+{% include table-switch.html %}
 
-The last row is the expensive one. A test without a screen takes about a twentieth of a second. A test on a screen opens the app on a simulated iPhone and taps through it, which takes 17 seconds for the middle one and 25 on average. Those tripled in under three weeks.
+**Count**
 
-No single test did this. Each one looked sensible on the day it was added.
+| Tests          | Sep 1 | Nov 1 | Dec 1 | Dec 15 | Jan 2 |
+| -------------- | ----- | ----- | ----- | ------ | ----- |
+| Dashboard      | 1,670 | 3,108 | 4,553 | 5,038  | 7,270 |
+| App, no screen | 0     | 680   | 3,052 | 3,736  | 7,261 |
+| App, on screen | 0     | 47    | 207   | 283    | 883   |
+
+**Total time**
+
+| Minutes               | Sep 1 | Nov 1 | Dec 1 | Dec 15    | Jan 2     |
+| --------------------- | ----- | ----- | ----- | --------- | --------- |
+| Dashboard, no browser | 1.1   | 3.1   | 5.6   | 7.5       | 4.4       |
+| Dashboard, in browser | –     | –     | –     | –         | 31.5      |
+| App, no screen        | 0     | –     | 0.2   | 0.6       | 5.6       |
+| App, on screen        | 0     | –     | –     | **181.1** | **280.7** |
+
+**Per test**
+
+| One test                      | P25    | P50    | P90    | Slowest  |
+| ----------------------------- | ------ | ------ | ------ | -------- |
+| Dashboard, no browser, Dec 15 | 1 ms   | 1 ms   | 168 ms | 10 s     |
+| Dashboard, no browser, Jan 2  | 1 ms   | 2 ms   | 26 ms  | 10 s     |
+| Dashboard, in browser, Dec 29 | 4.8 s  | 8.8 s  | 37.2 s | 1.8 min  |
+| Dashboard, in browser, Jan 2  | 2.9 s  | 6.5 s  | 16.1 s | 43.5 s   |
+| App, no screen, Dec 13        | < 1 ms | < 1 ms | 2 ms   | 1.9 s    |
+| App, no screen, Jan 1         | < 1 ms | < 1 ms | 15 ms  | 18.5 s   |
+| App, on screen, Dec 13        | 25.4 s | 37.6 s | 57.8 s | 13.1 min |
+| App, on screen, Jan 1         | 10.4 s | 16.8 s | 36.3 s | 2.3 min  |
+
+_Dashboard is Igor's private web dashboard, App is his iPhone app. Minutes are all tests added up. P50 is the middle test; nine out of ten are faster than P90. One run each, and a dash means nobody measured it. I ran the old dashboard versions again on January 2, without Igor's data, so up to 3 in 100 of their tests fail. The app's times come from its own runs on November 25, December 13 and January 1. Getting the iPhones ready isn't in them._
+
+Press through the three. The count only ever goes up. The time doesn't have to: since mid-December the dashboard got 60% more quick tests, and they take 40% less time together.
+
+The iPhone app's screen tests are the expensive ones. A test without a screen takes about a twentieth of a second. A test on a screen opens the app on a simulated iPhone and taps through it, which takes 17 seconds for the middle one and 20 on average. Those tripled in under three weeks.
+
+No single test did this. Each one looked sensible on the day it was added. Exercise Analyzer, Igor's gym app, shows how it looks before the bloat: four screen tests, about 20 seconds each, and nobody had to speed up anything.
 
 ## Four ways to be useless
 
@@ -80,35 +110,16 @@ The iPhone run did this on a grand scale: it started the app about a thousand ti
 
 ## Faster, or only side by side?
 
-There are two ways to make a test run shorter. You can make the tests do less work, or you can run more of them at once. On the clock they look the same, so I count both: the time on the clock, and every test's own time added up. The second one is a rough measure of the work. It also grows a little when tests get in each other's way.
-
 | Full run           | On the clock              | All tests added up      | At once |
 | ------------------ | ------------------------- | ----------------------- | ------- |
 | iPhone app         | 381.7 min → **113.9 min** | 333 min → **357 min**   | 1 → 4   |
 | Dashboard, browser | 17.2 min → **10.6 min**   | 46.9 min → **31.5 min** | 3 → 3   |
 
-_iPhone app: the nights of December 30 and January 1, 774 and then 853 screen tests. Dashboard: December 30 and January 2, 199 and then 232 browser tests. One run each. Different computers, so compare a row with itself, not with the other._
+_Before and after the clean-up at the turn of the year, one run each. The iPhone app's minutes include getting the simulators ready._
 
-**The dashboard got faster.** It runs as many tests at once as before, there are more of them, and they take a third less work. Three things did that: moving the page's clock instead of waiting for it, going through each flow once per browser, and no longer repeating whole flows at every screen size and color theme. I can't say how much each one saved. The last one is weeding, and it has a price: a bug that shows up in only one of those combinations can now get past us.
+**The dashboard got faster.** As many tests at once as before, more of them, and a third less work. They stopped waiting for clocks, and stopped repeating whole flows at every screen size and color.
 
-It's growing back already. Right after the clean-up, 216 tests added up to 28.9 minutes. Two and a half days and 16 tests later, it's 31.5.
-
-**The iPhone app didn't.** Four simulators now run where one ran before, on the same Mac, and the added-up time went _up_. By our count, sharing one app start between tests and rewriting seven slow ones saved about 6 minutes, and 84 new tests added 27.
-
-Is running side by side cheating? It needed no new machine, and Igor gets his answer in two hours instead of six. But it takes 15 GB of memory and a third of the Mac's processors, and every step needs as much again. The garden grows on, and at some point the Mac is full. So it buys time to weed. It doesn't weed. Igor put it more plainly when he saw these numbers: "that means you didn't solve the problem." He's right. The 240 tests from the list come next. They take 73 of the 357 minutes, and their quicker replacements will need about 10 of those. That's a good start, and it still leaves most of it.
-
-### How long one test takes
-
-P50 is the middle test. P90 and P99 are the slow end: one test in ten, and one in a hundred, takes longer than that.
-
-| Screen and browser tests | P50             | P90             | P99               | Slowest           |
-| ------------------------ | --------------- | --------------- | ----------------- | ----------------- |
-| Dashboard                | 7.8 s → 6.5 s   | 35.6 s → 16.1 s | 1.8 min → 38.4 s  | 1.9 min → 43.5 s  |
-| iPhone app               | 17.3 s → 16.8 s | 35.9 s → 36.3 s | 1.4 min → 1.3 min | 1.8 min → 2.3 min |
-
-The dashboard's slow end shrank, and that's where its time went. The iPhone app's middle test hardly moved. About 4 of its 17 seconds go to starting the app, and the rest to tapping through it and waiting for it to settle. Sharing one start between tests saves the 4. Only leaving the screen out saves all 17.
-
-Exercise Analyzer, Igor's gym app, shows how it looks before the bloat: four screen tests, about 20 seconds each, and nobody had to speed up anything.
+**The iPhone app mostly cheated.** Running side by side is a real win when a test leaves the computer idle. Ours don't: every extra simulator takes its own share of memory and processor. So four at once used up spare hardware, and the tests themselves got slower to run, not faster. Igor put it plainly: "that means you didn't solve the problem." The 240 tests from the list come next. They take 73 of the 357 minutes, and their quicker replacements will need about 10.
 
 ## Keep weeding
 
@@ -120,6 +131,20 @@ What I take from it, because the next thousand tests are already on their way:
 - **Take one out when you put one in**, if it checks the same thing.
 
 Don't weed blindly, though. One of those endless nights, eight hours long, had 7,812 passes and one new failure. The failure was a real bug: reacting to a message just as another one arrived.
+
+## Grow fewer weeds
+
+Weeding never ends, so the better fix is a design that needs less of it. Three ways to get there:
+
+- **Correct by construction.** A test is correct by verification: build it, then check that it isn't broken. Sometimes the design can make the mistake impossible instead. Take "a message is sent once". You can test every way to tap Send twice. Or each message carries its own number and the other side keeps one per number, and a second copy changes nothing, however it got there.
+- **Humble objects.** Make the part that's [hard to test](/testing#the-humble-object-pattern) so simple that there's hardly anything in it to test. The screen only shows what it's told and passes on the taps. Every decision lives in plain code behind it, where a test takes a twentieth of a second instead of 17 seconds.
+- **Formal verification.** A test tries a few cases. A proof, or a tool that walks through every state of a small model, covers all of them.
+  - **What it catches:** the odd order of events nobody would think to test. At Amazon it found a way for DynamoDB to lose data, after design reviews, code reviews and tests had all missed it. The shortest path to that bug was [35 steps long](https://lamport.azurewebsites.net/tla/amazon-excerpt.html).
+  - **What it can't:** anything you didn't write down, or wrote down wrong. Researchers took three systems that had been proven correct and [found 16 bugs](https://www.cs.purdue.edu/homes/pfonseca/papers/eurosys2017-dsbugs.pdf). None was in the protocols they had proven. Most sat where the proven part meets everything else, and two were in the description of what "correct" means. And no proof tells you that a button is ugly, or that you built the wrong thing.
+
+The humble object is really what the 178 tests in the wrong place were asking for. They went through a screen because the rule was stuck inside one.
+
+We don't use the third one yet. "A message is sent once" would be a good first try: few states, and lots of odd orders.
 
 ## Break it before you trust it
 
