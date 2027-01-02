@@ -1,0 +1,5 @@
+# Pages that live outside this repo and should count as pages of the blog: in
+# recents, backlinks, title search and full-text search. One address a line.
+# outside_pages.py does the rest. After adding one, run:
+#   zola/outside_pages.py --update
+https://idvork.in/mic-comparison-explainer/

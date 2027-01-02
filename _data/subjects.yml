@@ -131,7 +131,6 @@ groups:
           - /gas-city-home
           - /ai-cockpit
           - /coffee-shop-voice
-          - /coffee-shop-mics
           - /ai-operator
           - /chop-history
           - /chop
