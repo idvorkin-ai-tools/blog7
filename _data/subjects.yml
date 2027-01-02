@@ -283,6 +283,7 @@ groups:
           - /mitzvahs
           - /chapters
           - /bucket-list
+          - /game-of-life
           - /mortality-software
           - /sublime
           - /walking-with-god
