@@ -5,6 +5,7 @@ permalink: /apple-vs-agents
 tags:
   - ai
   - security
+  - versus agents
 redirect_from:
   - /apple-hostile-to-agents
 ai_default_image: true
@@ -58,7 +59,7 @@ So the choice is everything or nothing, and people who want an agent will pick e
 
 ## What's in it for Apple?
 
-Amazon did this first. It [blocks the agents I want to shop with](/amazon#customer-obsession), and its order emails stopped saying what I bought, so an agent can't learn it from my Gmail either. The reason it gives is safety. What's in it for Amazon: it has its own shopping agent, Rufus.
+[Amazon did this first](/amazon-vs-agents). It blocks the agents I want to shop with, and there are real safety reasons for that. It also has shopping agents of its own.
 
 Apple's stated reason is that people should know what they're giving away. I believe that. The rest is my guess:
 
