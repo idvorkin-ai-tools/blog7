@@ -1,0 +1,70 @@
+{% comment %} Turns the tables right after it into one table with a button for
+each. In the post: this include, then, as often as you like, a line with only
+**the button's words** and a Markdown table below it. Without JavaScript, every
+table shows under its words. {% endcomment %}
+<style>
+  .table-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 1rem;
+  }
+  .table-switch button {
+    font: inherit;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .table-switch button[aria-pressed="true"] {
+    background: #1f4e79;
+    border-color: #1f4e79;
+    color: #fff;
+  }
+</style>
+<div
+  class="table-switch"
+  role="group"
+  aria-label="Which table to show"
+  hidden
+></div>
+<script>
+  // once the page is read: the tables come after this line
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const bar of document.querySelectorAll(".table-switch[hidden]")) {
+      const tables = [];
+      let at = bar.nextElementSibling;
+      while (at && /^(SCRIPT|STYLE)$/.test(at.tagName))
+        at = at.nextElementSibling;
+      while (at && at.tagName === "P") {
+        const words = at.querySelector(":scope > strong:only-child");
+        const table = at.nextElementSibling;
+        if (!words || words.textContent.trim() !== at.textContent.trim()) break;
+        if (!table || !(table.matches("table") || table.querySelector("table")))
+          break;
+        tables.push({ words: at, table });
+        at = table.nextElementSibling;
+      }
+      if (tables.length < 2) continue;
+      const show = n =>
+        tables.forEach(({ table, button }, i) => {
+          table.hidden = i !== n;
+          button.setAttribute("aria-pressed", String(i === n));
+        });
+      tables.forEach((t, i) => {
+        t.button = document.createElement("button");
+        t.button.type = "button";
+        t.button.textContent = t.words.textContent.trim();
+        t.button.addEventListener("click", () => show(i));
+        t.words.hidden = true;
+        bar.append(t.button);
+      });
+      bar.hidden = false;
+      show(0);
+    }
+  });
+</script>
