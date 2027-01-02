@@ -214,6 +214,8 @@ describe("dev-info", () => {
   });
 
   describe("diff on load", () => {
+    beforeEach(() => window.sessionStorage.clear());
+
     const toggle = () => document.getElementById("dev-diff-toggle") as HTMLButtonElement;
 
     const load = (loc: Partial<Location>) => {
@@ -265,6 +267,30 @@ describe("dev-info", () => {
       await vi.waitFor(() => expect(toggle().disabled).toBe(false));
       toggle().click();
       await vi.waitFor(() => expect(address).toHaveBeenLastCalledWith(null, "", "/foo?annotate=1"));
+    });
+
+    it("carries over to the next page of the preview, until it is turned off", async () => {
+      vi.spyOn(window.history, "replaceState").mockImplementation(() => {});
+      const ready = (on: boolean) =>
+        vi.waitFor(() => {
+          expect(toggle().disabled).toBe(false);
+          expect(toggle().getAttribute("aria-pressed")).toBe(String(on));
+        });
+      const nextPage = () => {
+        document.getElementById("dev-info-banner")?.remove();
+        richDiff.on = false;
+        load({});
+      };
+      load({});
+      toggle().click();
+      await ready(true);
+      nextPage();
+      await ready(true);
+      toggle().click();
+      await ready(false);
+      nextPage();
+      await new Promise((r) => setTimeout(r, 0));
+      await ready(false);
     });
 
     it("changes only the diff part of the address", () => {

@@ -61,6 +61,8 @@ export function diffButton(prUrl?: string): HTMLButtonElement {
     render(on);
     // In the address, so a refresh, or the preview's own reload after an edit, comes back to the same view.
     window.history.replaceState(window.history.state, "", diffAddress(window.location, on));
+    // And for this tab, so the next page of the preview opens the same way.
+    rememberDiff(on);
     btn.disabled = false;
   };
   render(false);
@@ -129,6 +131,26 @@ export function diffAddress(loc: Pick<Location, "pathname" | "search" | "hash">,
   const search = query.toString();
   const hash = loc.hash === "#diff" ? "" : loc.hash || "";
   return loc.pathname + (search ? `?${search}` : "") + hash;
+}
+
+const DIFF_KEY = "dev-diff";
+
+/** Keep the diff view on, or off, for the pages opened next in this tab. */
+function rememberDiff(on: boolean): void {
+  try {
+    if (on) window.sessionStorage.setItem(DIFF_KEY, "1");
+    else window.sessionStorage.removeItem(DIFF_KEY);
+  } catch {
+    // Storage is blocked: the address still keeps it for this page.
+  }
+}
+
+function diffRemembered(): boolean {
+  try {
+    return window.sessionStorage.getItem(DIFF_KEY) === "1";
+  } catch {
+    return false;
+  }
 }
 
 /** `?diff=1` or `#diff` on a preview URL opens the page with the rich diff already on. */
@@ -218,6 +240,6 @@ export function initDevInfo(): void {
     const toc = document.querySelector<HTMLElement>("#right-sidebar .sticky-top");
     if (toc) toc.style.top = `${devInfoElement.offsetHeight}px`;
     // Same path as a click, so the button's pressed state stays in sync.
-    if (diffBtn && wantsDiffOnLoad(window.location)) diffBtn.click();
+    if (diffBtn && (wantsDiffOnLoad(window.location) || diffRemembered())) diffBtn.click();
   }
 }
