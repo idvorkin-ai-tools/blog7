@@ -2,7 +2,7 @@
 // ABOUTME: Its sizes and places need a real browser: tests/e2e/annotate-bar.spec.ts.
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { loadAnnotate } from "./load-annotate";
+import { loadAnnotate, named } from "./load-annotate";
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 const more = () => $("blog-annot-more");
@@ -17,7 +17,7 @@ const buttons = () =>
     .map((b) => b.id.replace("blog-annot-", ""));
 // each piece of text in one of them
 const row = (id: string) =>
-  [...$(id).querySelectorAll("*")]
+  [...named($(id)).querySelectorAll("*")]
     .flatMap((e) => [...e.childNodes])
     .filter((n) => n.nodeType === Node.TEXT_NODE && n.textContent)
     .map((n) => n.textContent);
@@ -80,7 +80,7 @@ describe("the bar with Larry connected", () => {
     boot();
     await refresh();
     expect(buttons()).toEqual(["more", "check", "chat-toggle"]);
-    expect(row("blog-annot-check")).toEqual(["Larry: idle, ready"]);
+    expect(row("blog-annot-check")).toEqual(["[Larry]: idle, ready"]);
     expect($("blog-annot-pill").textContent).not.toMatch(/Review|Read comments|Check connection|Send/);
     everyIconIsNamed(5);
     expect(more().getAttribute("aria-label")).toBe("Chat, Larry: idle, ready");
@@ -117,7 +117,7 @@ describe("the bar with Larry connected", () => {
     await refresh();
     expect($("blog-annot-larry-dot").dataset.state).toBe("down");
     expect(more().getAttribute("aria-label")).toBe("Chat, Larry: down (no agent pane)");
-    expect(row("blog-annot-check")).toEqual(["Larry: down (no agent pane)", "Check connection"]);
+    expect(row("blog-annot-check")).toEqual(["[Larry]: down (no agent pane)", "Check connection"]);
     more().click();
     $("blog-annot-check").click();
     expect($("blog-annot-check-list")).not.toBeNull();
@@ -125,7 +125,7 @@ describe("the bar with Larry connected", () => {
     answer = () => Response.json({ ok: true, state: "idle" });
     await refresh();
     expect($("blog-annot-larry-dot").dataset.state).toBe("idle");
-    expect(row("blog-annot-check")).toEqual(["Larry: idle, ready"]);
+    expect(row("blog-annot-check")).toEqual(["[Larry]: idle, ready"]);
   });
 
   it("holds comments not sent, counts them on the icon, and sends them from their list", async () => {
@@ -180,15 +180,24 @@ describe("the bar without a connection", () => {
     boot();
     expect($("blog-annot-count").textContent).toBe("Review (0)");
     expect(buttons()).toEqual(["send", "open", "check", "connect", "more", "chat-toggle"]);
-    expect(["send", "open", "check", "connect", "chat-toggle"].map((b) => $(`blog-annot-${b}`).textContent)).toEqual([
-      "Send to Larry",
-      "Read comments",
-      "Check connection",
-      "Connect to Larry",
-      "Chat",
-    ]);
+    expect(
+      ["send", "open", "check", "connect", "chat-toggle"].map((b) => named($(`blog-annot-${b}`)).textContent),
+    ).toEqual(["Send to [Larry]", "Read comments", "Check connection", "Connect to [Larry]", "Chat"]);
     expect(document.querySelector(".ba-health")).toBeNull();
     everyIconIsNamed(7);
+  });
+
+  // Source: the request of 2027-01-01 that a small raccoon stand where "Larry" was only a label.
+  it("has Larry's picture on the chat's head and the cards' buttons, and his name where it is read aloud", () => {
+    boot();
+    $("blog-annot-chat-toggle").click();
+    const chat = $("blog-annot-chat");
+    expect(named(chat.querySelector(".bac-head b") as Element).textContent).toBe("[Larry] · this page");
+    expect(named($("blog-annot-chat-connect")).textContent).toBe("Connect to [Larry]");
+    expect(chat.getAttribute("aria-label")).toBe("Chat with Larry about this page");
+    expect(named($("blog-annot-chat-status")).textContent).toMatch(/^Larry isn't connected/);
+    $("blog-annot-check").click();
+    expect(named($("blog-annot-check-send")).textContent).toBe("Send report to [Larry]");
   });
 
   it("counts the comments to send on More and on Send, and shows no zero", () => {

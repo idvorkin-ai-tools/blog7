@@ -8,3 +8,11 @@ export function loadAnnotate(settings?: Record<string, unknown>) {
   (window as any).blogAnnotateSettings = settings;
   new Function(readFileSync(resolve(__dirname, "../../assets/js/annotate.js"), "utf8"))();
 }
+
+// The element with each picture as its name in brackets: "[Larry]: idle, ready".
+export function named(el: Element) {
+  const copy = el.cloneNode(true) as Element;
+  for (const img of copy.querySelectorAll("img")) img.replaceWith(`[${img.alt}]`);
+  copy.normalize();
+  return copy;
+}

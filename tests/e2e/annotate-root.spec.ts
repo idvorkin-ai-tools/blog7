@@ -153,7 +153,7 @@ test("the bar there is one icon, whose menu holds Larry's state and Chat", async
       const bar = root.querySelector("#blog-annot-pill") as HTMLElement;
       const { width, height } = bar.getBoundingClientRect();
       const shown = [...bar.querySelectorAll<HTMLElement>("#blog-annot-rest button")].filter((b) => b.offsetWidth);
-      return { size: [width, height], menu: shown.map((b) => b.textContent) };
+      return { size: [width, height], menu: shown.map((b) => (b.querySelector("img")?.alt || "") + b.textContent) };
     });
   await expect.poll(seen).toEqual({ size: [48, 48], menu: [] });
   await page.mouse.click(...(await center(page, "#blog-annot-more")));

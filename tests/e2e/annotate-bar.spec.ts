@@ -43,7 +43,7 @@ const buttons = (page: Page, root: string) =>
       .map((b) => ({ b, r: b.getBoundingClientRect() }))
       .filter(({ r }) => r.width > 0)
       .map(({ b, r }) => ({
-        name: b.getAttribute("aria-label") || b.textContent,
+        name: b.getAttribute("aria-label") || (b.querySelector("img")?.alt || "") + b.textContent,
         left: r.left,
         right: r.right,
         top: r.top,
@@ -94,6 +94,10 @@ for (const width of [320, 390, 1280])
     await openMenu(page);
     const menu = (await fits(page, "#blog-annot-rest", width)).map((b) => b.name);
     expect(menu).toEqual(["Larry: idle, ready", "Comments1 not sent", "Chat", "Talk"]);
+    const says = page.locator("#blog-annot-larry-says");
+    await expect(says).toHaveText(": idle, ready");
+    const face = await says.locator("img").evaluate((img: HTMLImageElement) => [img.naturalWidth, img.offsetHeight]);
+    expect(face).toEqual([96, 19]); // it loaded, and is lower than its 20 px line
     const talk = await page.locator("#blog-annot-talk").boundingBox();
     expect((talk?.y || 0) + (talk?.height || 0)).toBeLessThanOrEqual(icon.top);
     await bigText(page);

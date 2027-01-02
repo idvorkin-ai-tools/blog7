@@ -2,7 +2,7 @@
 // ABOUTME: Cockpit sends `cards`, a follow-up carries reply_to, and without `cards` the messages show as before.
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { loadAnnotate } from "./load-annotate";
+import { loadAnnotate, named } from "./load-annotate";
 
 const TAILNET = "box.example-tail.ts.net";
 const json = (body: unknown, status = 200) =>
@@ -116,7 +116,7 @@ describe("Chat panel as cards", () => {
     expect(part(cards()[0], "more")?.hidden).toBe(true);
     expect(part(cards()[1], "answer")?.textContent).toBe("All of them.");
     expect(part(cards()[1], "more")?.hidden).toBe(false);
-    expect(part(cards()[2], "doing")?.textContent).toBe("Larry has it");
+    expect(named(part(cards()[2], "doing") as HTMLElement).textContent).toBe("[Larry] has it");
     expect(box().placeholder).toBe("Ask a new question");
     expect(q(".bac-head b").textContent).toBe("Questions on this page");
   });
@@ -163,7 +163,9 @@ describe("Chat panel as cards", () => {
     );
     const others = cards().slice(1);
     await vi.advanceTimersByTimeAsync(4000);
-    expect(part(cards()[0], "then")?.textContent).toBe("You: Who gave the scores?Larry: One reader each.");
+    expect(named(part(cards()[0], "then") as HTMLElement).textContent).toBe(
+      "You: Who gave the scores?[Larry]: One reader each.",
+    );
     expect(says(cards()[0])).toBe("Answered");
     expect(cards().slice(1)).toEqual(others); // a card that did not change is left alone
     expect(cards()[1]).toBe(others[0]);

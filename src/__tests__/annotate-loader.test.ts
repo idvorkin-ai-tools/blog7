@@ -2,7 +2,7 @@
 // ABOUTME: assets/js/annotate.js): a transport instead of fetch, a root for its parts, and close().
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { loadAnnotate } from "./load-annotate";
+import { loadAnnotate, named } from "./load-annotate";
 
 const w = window as any;
 const api = () => w.blogAnnotate;
@@ -81,7 +81,7 @@ const sendKept = () => {
   inTool("blog-annot-open").click();
   inTool("blog-annot-send-all").click();
 };
-const larry = () => [inTool("blog-annot-larry-dot").dataset.state, inTool("blog-annot-larry-says").textContent];
+const larry = () => [inTool("blog-annot-larry-dot").dataset.state, named(inTool("blog-annot-larry-says")).textContent];
 const press = (init: KeyboardEventInit, at: EventTarget = note()) =>
   at.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, cancelable: true, composed: true, ...init }));
 
@@ -295,15 +295,15 @@ describe("annotateTransport", () => {
     w.annotateTransport = transport();
     loadAnnotate();
     await vi.advanceTimersByTimeAsync(120_000);
-    expect(larry()).toEqual(["untried", "Larry: not tried yet"]);
+    expect(larry()).toEqual(["untried", "[Larry]: not tried yet"]);
     expect((inTool("blog-annot-check") as HTMLButtonElement).disabled).toBe(true);
     keepNote("first");
     await api().comments.send();
-    expect(larry()).toEqual(["idle", "Larry: connected"]);
+    expect(larry()).toEqual(["idle", "[Larry]: connected"]);
     sendWith = () => Promise.reject(new Error("the helper is not running"));
     keepNote("second");
     await api().comments.send();
-    expect(larry()).toEqual(["down", "Larry: the last try failed (the helper is not running)"]);
+    expect(larry()).toEqual(["down", "[Larry]: the last try failed (the helper is not running)"]);
   });
 
   it("asks the loader's status each minute and on a tap, and tells it nothing about the page", async () => {
@@ -312,17 +312,17 @@ describe("annotateTransport", () => {
     w.annotateTransport = transport({ status });
     loadAnnotate();
     await settle();
-    expect(larry()).toEqual(["busy", "Larry: busy, 2 queued"]);
+    expect(larry()).toEqual(["busy", "[Larry]: busy, 2 queued"]);
     now = async () => {
       throw new Error("the helper is not running");
     };
     await vi.advanceTimersByTimeAsync(60_000);
-    expect(larry()).toEqual(["down", "Larry: the last try failed (the helper is not running)"]);
+    expect(larry()).toEqual(["down", "[Larry]: the last try failed (the helper is not running)"]);
     now = async () => ({ state: "idle" });
     inTool("blog-annot-more").click();
     inTool("blog-annot-check").click();
     await settle();
-    expect(larry()).toEqual(["idle", "Larry: idle, ready"]);
+    expect(larry()).toEqual(["idle", "[Larry]: idle, ready"]);
     expect(inTool("blog-annot-more").getAttribute("aria-expanded")).toBe("true"); // to read what it says now
     expect(status).toHaveBeenCalledTimes(3);
     expect(status.mock.calls.flat().filter((given) => given !== undefined)).toEqual([]);

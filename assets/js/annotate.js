@@ -179,9 +179,9 @@
   when that is not known, and red with a "!" when he can't be reached; its
   badge is how many comments and chat messages are not sent. A tap opens a menu
   above it: Larry's state in words, which opens the Check card, then Chat and
-  Talk. "Connect to Larry" joins them while he can't be reached, open PRs when
-  there are any, and "Comments" while any here is not sent, unfinished or
-  handled. The note box is the way to send, so there is no Send: a comment that
+  Talk. His name is his picture there, as on every label (setLabel). "Connect
+  to Larry" joins them while he can't be reached, open PRs when there are any,
+  and "Comments" while any here is not sent, unfinished or handled. The note box is the way to send, so there is no Send: a comment that
   waits here (reopened, or added by a tool) goes from the comments card.
   NOT CONNECTED, on a phone (PHONE), it is two 44 px icons, More and Chat. More
   opens a menu above it with the rest as icon and words; its badge is the number
@@ -2105,6 +2105,27 @@
         '">' + icon(name) + '<span class="ba-w">' + text + "</span></button>"
       );
     }
+    // Larry's picture where his name is only a label: a sender, a button, his
+    // state. In a sentence, a title and what is read aloud it stays the word.
+    // Held in here, as the page may be any site.
+    var FACE =
+      "data:image/webp;base64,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";
+    // Puts `text` in `el`, with his name in it as the picture.
+    function setLabel(el, text) {
+      var at = text.search(/\bLarry\b/);
+      el.textContent = at < 0 ? text : text.slice(0, at);
+      if (at < 0) return;
+      var img = document.createElement("img");
+      img.alt = "Larry";
+      // No taller than the line it is in, and no page's picture rules.
+      img.style.cssText =
+        "display:inline-block;flex:none;width:1.25em;height:1.25em;min-width:0;" +
+        "max-width:none;margin:-.2em 0;padding:0;border:0;border-radius:0;" +
+        "box-shadow:none;background:none;vertical-align:-.07em;pointer-events:none";
+      img.src = FACE;
+      el.appendChild(img);
+      el.appendChild(document.createTextNode(text.slice(at + 5)));
+    }
     // `say`: the words tell more than the icon does, so they show.
     function setWords(el, text, say) {
       var w = el.querySelector(".ba-w");
@@ -2487,7 +2508,7 @@
           (LARRY ? " hidden" : "") +
           ">" +
           icon("link") +
-          "Connect to Larry</button>") +
+          "<span></span></button>") +
       '<span id="blog-annot-prs" hidden></span></span>' +
       (THREAD
         ? ""
@@ -2509,6 +2530,8 @@
             "mic",
             "Talk"
           ));
+    if (!SAME_HOST)
+      setLabel(pill.querySelector("#blog-annot-connect span"), "Connect to Larry");
     put(pill);
 
     // More opens the rest above the bar; anything else tapped closes it.
@@ -2601,7 +2624,7 @@
           down ? "down" : state === "answered" ? "idle" : state
         );
       });
-      byId("blog-annot-larry-says").textContent = larrySays;
+      setLabel(byId("blog-annot-larry-says"), larrySays);
       checkBtn.querySelector("small").textContent =
         down && !checkBtn.disabled ? "Check connection" : "";
       paintMore();
@@ -2767,9 +2790,11 @@
     // so the report shows outside the bar too.
     function paintSend() {
       var n = toSend().length;
-      sendBtn.querySelector(".ba-w").textContent =
+      setLabel(
+        sendBtn.querySelector(".ba-w"),
         report ||
-        (n ? "Send " + n + (n === 1 ? " comment" : " comments") : "Send to Larry");
+          (n ? "Send " + n + (n === 1 ? " comment" : " comments") : "Send to Larry")
+      );
       reportEl.textContent = report;
     }
     function countNotes() {
@@ -4910,7 +4935,7 @@
           'list-style:none;font-size:13px;overflow-wrap:anywhere"></ul>' +
           '<div class="blog-annot-row">' +
           '<button type="button" class="blog-annot-ghost" id="blog-annot-check-copy" disabled>Copy report</button>' +
-          '<button type="button" class="blog-annot-primary" id="blog-annot-check-send" disabled>Send report to Larry</button>' +
+          '<button type="button" class="blog-annot-primary" id="blog-annot-check-send" disabled></button>' +
           '<button type="button" class="blog-annot-ghost" id="blog-annot-check-close">Close</button>' +
           "</div>" +
           '<div id="blog-annot-note" aria-live="polite">Checking…</div>'
@@ -4918,6 +4943,7 @@
       var list = byId("blog-annot-check-list");
       var copyBtn = byId("blog-annot-check-copy");
       var sendBtn = byId("blog-annot-check-send");
+      setLabel(sendBtn, "Send report to Larry");
       var note = byId("blog-annot-note");
       byId("blog-annot-check-close").onclick = hideModal;
       var report = "";
@@ -5129,11 +5155,15 @@
       '<button type="button" id="blog-annot-chat-close" aria-label="Close chat">×</button></div>' +
       '<div id="blog-annot-chat-log" aria-live="polite"></div>' +
       '<div id="blog-annot-chat-status"></div>' +
-      '<button type="button" id="blog-annot-chat-connect" hidden>Connect to Larry</button>' +
+      '<button type="button" id="blog-annot-chat-connect" hidden></button>' +
       '<div class="baq-about" hidden><span></span><button type="button" class="baq-link">New question</button></div>' +
       '<div class="bac-row"><textarea id="blog-annot-chat-text" rows="2"></textarea>' +
       '<button type="button" id="blog-annot-chat-copy" hidden>Copy</button>' +
       '<button type="button" id="blog-annot-chat-send">Send</button></div>';
+    setLabel(
+      chatPanel.querySelector("#blog-annot-chat-connect"),
+      "Connect to Larry"
+    );
     if (!THREAD) put(chatPanel);
     var chatLog = chatPanel.querySelector("#blog-annot-chat-log");
     var chatTa = chatPanel.querySelector("#blog-annot-chat-text");
@@ -5491,9 +5521,10 @@
       var line = chatPanel.querySelector(".baq-about");
       line.hidden = !chatAbout;
       line.firstChild.textContent = chatAbout ? "About: " + chatAbout.title : "";
-      chatPanel.querySelector(".bac-head b").textContent = chatCards
-        ? "Questions on this page"
-        : "Larry · this page";
+      setLabel(
+        chatPanel.querySelector(".bac-head b"),
+        chatCards ? "Questions on this page" : "Larry · this page"
+      );
       chatTa.placeholder = chatAbout
         ? "Ask about this answer"
         : chatCards
@@ -5650,7 +5681,8 @@
       } else if (answer) {
         chatSetText(chatDiv(el, "baq-answer baq-clip"), first, true);
       } else if (!c.answer && c.state !== "sent") {
-        chatDiv(el, "baq-doing", c.doing || "Larry has it");
+        var doing = chatDiv(el, "baq-doing", c.doing);
+        if (!c.doing) setLabel(doing, "Larry has it");
       }
       var toggle = chatButton(
         el,
@@ -5673,7 +5705,7 @@
         var then = chatDiv(el, "baq-then");
         var line = function (who, words) {
           var p = chatDiv(then, "baq-clip");
-          chatText(
+          setLabel(
             chatNode("b", p),
             { igor: "You: ", larry: "Larry: " }[who] || "Agent: "
           );
@@ -5694,7 +5726,7 @@
       var foot = chatDiv(el, "baq-foot");
       var says = chatNode("span", foot);
       says.setAttribute("data-state", c.state);
-      says.textContent = c.says;
+      setLabel(says, c.says || "");
       if (!c.isNew)
         chatButton(foot, "baq-link baq-ask", "Ask about this", function () {
           chatSetAbout({ id: c.id, title: c.title });
