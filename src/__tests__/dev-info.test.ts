@@ -7,6 +7,7 @@ import {
   initDevInfo,
   isChangedPage,
   isDevServer,
+  liveLink,
   wantsDiffOnLoad,
 } from "../dev-info";
 
@@ -22,13 +23,18 @@ vi.mock("../rich-diff", () => ({
 describe("dev-info", () => {
   let originalLocation: Location;
 
+  const live = vi.fn();
+
   beforeEach(() => {
+    live.mockReset().mockResolvedValue({ status: 200 });
+    vi.stubGlobal("fetch", live);
     originalLocation = window.location;
     (window as any).location = undefined;
   });
 
   afterEach(() => {
     window.location = originalLocation;
+    vi.unstubAllGlobals();
   });
 
   describe("isDevServer", () => {
@@ -129,7 +135,7 @@ describe("dev-info", () => {
 
     it("shows branch, PR and diff as icons plus values, without label words", () => {
       const text = banner().textContent?.replace(/\s+/g, " ").trim();
-      expect(text).toBe("mimo-envs | #933 | Changed: /foo |");
+      expect(text).toBe("mimo-envs | #933 | Changed: /foo | | Live ↗");
     });
 
     it("folds a long list of changed pages behind its count", () => {
@@ -151,6 +157,29 @@ describe("dev-info", () => {
 
     it("never puts a title on an icon, which the Font Awesome kit would render as visible text", () => {
       expect(banner().querySelectorAll("i[title]")).toHaveLength(0);
+    });
+  });
+
+  describe("liveLink", () => {
+    it("opens this page on the live site", async () => {
+      const a = liveLink("/amazon-vs-agents");
+      await new Promise((done) => setTimeout(done));
+      expect(a.href).toBe("https://idvork.in/amazon-vs-agents");
+      expect(a.textContent).toBe("Live ↗");
+    });
+
+    it("says when the page isn't there yet, and is no link then", async () => {
+      live.mockResolvedValue({ status: 404 });
+      const a = liveLink("/humans-vs-agents");
+      await vi.waitFor(() => expect(a.textContent).toBe("Not live yet"));
+      expect(a.hasAttribute("href")).toBe(false);
+    });
+
+    it("stays a link when the live site can't be asked", async () => {
+      live.mockRejectedValue(new TypeError("offline"));
+      const a = liveLink("/foo");
+      await new Promise((done) => setTimeout(done));
+      expect(a.hasAttribute("href")).toBe(true);
     });
   });
 
