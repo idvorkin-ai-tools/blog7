@@ -134,12 +134,17 @@ Don't weed blindly, though. One of those endless nights, eight hours long, had 7
 
 ## Grow fewer weeds
 
-Weeding never ends, so the better fix is a design that needs less of it. Igor's two favorites:
+Weeding never ends, so the better fix is a design that needs less of it. Three ways to get there:
 
 - **Correct by construction.** A test is correct by verification: build it, then check that it isn't broken. Sometimes the design can make the mistake impossible instead. Take "a message is sent once". You can test every way to tap Send twice. Or each message carries its own number and the other side keeps one per number, and a second copy changes nothing, however it got there.
 - **Humble objects.** Make the part that's [hard to test](/testing#the-humble-object-pattern) so simple that there's hardly anything in it to test. The screen only shows what it's told and passes on the taps. Every decision lives in plain code behind it, where a test takes a twentieth of a second instead of 17 seconds.
+- **Formal verification.** A test tries a few cases. A proof, or a tool that walks through every state of a small model, covers all of them.
+  - **What it catches:** the odd order of events nobody would think to test. At Amazon it found a way for DynamoDB to lose data, after design reviews, code reviews and tests had all missed it. The shortest path to that bug was [35 steps long](https://lamport.azurewebsites.net/tla/amazon-excerpt.html).
+  - **What it can't:** anything you didn't write down, or wrote down wrong. Researchers took three systems that had been proven correct and [found 16 bugs](https://www.cs.purdue.edu/homes/pfonseca/papers/eurosys2017-dsbugs.pdf). None was in the protocols they had proven. Most sat where the proven part meets everything else, and two were in the description of what "correct" means. And no proof tells you that a button is ugly, or that you built the wrong thing.
 
-That's really what the 178 tests in the wrong place were telling us. They went through a screen because the rule was stuck inside one.
+The humble object is really what the 178 tests in the wrong place were asking for. They went through a screen because the rule was stuck inside one.
+
+We don't use the third one yet. "A message is sent once" would be a good first try: few states, and lots of odd orders.
 
 ## Break it before you trust it
 
