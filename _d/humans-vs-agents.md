@@ -11,9 +11,11 @@ redirect_from:
 ai_default_image: true
 ---
 
-People tell me AI is drinking the rivers dry, raising their power bill, and taking their kid's first job. I use agents all day, so I'm the last person to trust on this. I figured water was debunked and didn't know about the rest, so I had my AI look each one up. Water mostly falls apart. Several of the others don't.
+When it comes to AI, doomers expect a boom and [bloomers](https://knowledge.wharton.upenn.edu/article/embracing-ai-are-you-a-doomer-gloomer-zoomer-or-bloomer/) expect a bloom. I'm a bloomer: incredibly optimistic, and talking to agents all day. So maybe you shouldn't trust me.
 
 {% include ai-slop.html percent="95" %}
+
+Here are the arguments I keep having: it drinks the rivers dry, raises the power bill, takes the kids' first jobs. I had my AI look each one up. Water mostly falls apart. Several of the others don't.
 
 {% include alert.html content="My AI did the research, and it's Claude, made by Anthropic. That's one of the companies people are complaining about, so follow the links." style="info" %}
 
@@ -98,4 +100,4 @@ That's why I think [Apple's scariest dialog](/apple-vs-agents) is right to scare
 
 ## Where I land
 
-I'm still using agents all day. But I'd stop arguing about the glass of water. The better questions are who pays for the power lines, who hires the beginners, who pays the writers, and who holds the keys.
+I'm still a bloomer. But I'd stop arguing about the glass of water. The better questions are who pays for the power lines, who hires the beginners, who pays the writers, and who holds the keys.
