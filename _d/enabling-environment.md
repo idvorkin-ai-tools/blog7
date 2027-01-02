@@ -139,7 +139,7 @@ The danger is of course you stop thinking. Learning requires active engagement w
 
 ### Completing tasks vs getting smarter/stronger
 
-There's an analogy to physical strength. You can have a robot lift something for you, which may not be what you're looking for. What you're often looking for is how to get stronger.
+There's an analogy to physical strength. You can have a robot lift something for you, which may not be what you're looking for. What you're often looking for is how to get stronger. With AI that's [vibe learning and vibe explaining](/vibe-novice#novice-learning-explaining).
 
 To get stronger, you need progressive overload, which has different models from physical health:
 

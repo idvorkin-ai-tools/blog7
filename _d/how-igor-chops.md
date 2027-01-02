@@ -8,6 +8,7 @@ tags:
   - ai
   - tools
   - how
+  - creating at the speed of thought
 redirect_from:
   - /igor-chop
   - /my-chop-setup
@@ -16,7 +17,7 @@ redirect_from:
   - /vibe-coding
 ---
 
-I mumble to Claude on my couch while my family wonders who I'm talking to. I vibe code in the car while my son drives. I rent the most expensive brain I can get. This is my CHOP (Chat-Oriented Programming) setup: the models, the tools, the machines, and what I've learned. The ideas behind it are in [The CHOP Shop](/chop); how it got this way, and the long view, is in [The CHOP Shop, 2024 to 2026](/chop-history).
+I mumble to Claude on my couch while my family wonders who I'm talking to. I vibe code in the car while my son drives. I rent the most expensive brain I can get. This is my CHOP (Chat-Oriented Programming) setup: the models, the tools, the machines, and what I've learned. The ideas behind it are in [The CHOP Shop](/chop); how it got this way, and the long view, is in [The CHOP Shop, 2024 to 2026](/chop-history). What it's all for is [creating at the speed of thought](/creating-at-the-speed-of-thought).
 
 {% include local_image_float_right.html src="raccoon-chop-wood-felt.webp" alt="Felt raccoon in rainbow glasses and an Always Vibing shirt, an ax on one shoulder, one foot on a stump as a log splits in two and wood chips fly" %}
 
