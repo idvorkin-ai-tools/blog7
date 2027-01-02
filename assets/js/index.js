@@ -1,7 +1,7 @@
 function J(e) {
   return `
 <div>
-    <div class="link-box description truncate-css"> ${`<a href=${e.url}>${e.title}</a>`}:<span class="link-description"> ${e.description} <span></div>
+    <div class="link-box description truncate-css"> ${`<a href="${e.url}">${e.title}</a>`}:<span class="link-description"> ${e.description} <span></div>
 </div>`;
 }
 function v(e) {

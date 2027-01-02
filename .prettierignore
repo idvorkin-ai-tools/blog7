@@ -41,3 +41,6 @@ _includes/local_image_float_right.html
 
 # Hand-built interactive; prettier would rewrite all ~2,000 lines
 floating-zooming/app.html
+
+# Written by zola/outside_pages.py --update
+zola/outside_pages.json
