@@ -36,6 +36,8 @@ I'm a little obsessed with this, so I built [Audio Debugger](https://github.com/
 
 The mic on my glasses (the S70) won with no dropouts. My AirPods were the loudest over the noise, but they dropped bits of speech and lose everything above 12 kHz. This was at home, with nobody else talking, so it says nothing yet about problem two.
 
+Then I did it in the coffee shop. [Talking to Larry in a noisy coffee shop](https://idvork.in/mic-comparison-explainer/) lets you switch between three of my mics in the middle of a word, and shows how to try it with yours.
+
 ## What I've tried: software
 
 Private Mic is a Mac app I'm building. Other apps see it as a normal microphone, but it tries to pass on only my voice. I've tried two ways, and counted the words a speech recognizer got in real rooms with other people talking:
