@@ -29,7 +29,7 @@ import threading
 from pathlib import Path
 
 CANONICAL = "idvorkin/idvorkin.github.io"
-TREES = ("_d", "_posts", "_td")
+TREES = ("_d", "_posts", "_td", "_ig66")
 NO_DIFF = {"unknown", "main", "master", "HEAD"}
 # Quoted or not, with or without the leading slash: convert.py takes them all.
 PERMALINK = re.compile(r"""^permalink:\s*["']?/?([^\s"'#]+)""", re.M)
@@ -49,14 +49,17 @@ def merge_base(src: Path) -> str | None:
 
 
 def permalink(path: Path) -> str | None:
-    """The permalink in the first 40 lines' front matter, as Jekyll's plugin read it."""
+    """The permalink in the first 40 lines' front matter, or the family journal's own."""
     try:
         with path.open(errors="replace") as f:
             head = "".join(line for _, line in zip(range(40), f))
     except OSError:
         return None
     m = PERMALINK.search(head)
-    return f"/{m.group(1)}" if m else None
+    if m:
+        return f"/{m.group(1)}"
+    # The family journal's pages name no permalink: 871.md is served at /ig66/871.
+    return f"/ig66/{path.stem}" if path.parent.name == "_ig66" else None
 
 
 def changed(src: Path, branch: str) -> tuple[str | None, list[tuple[str, str]]]:
