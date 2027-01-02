@@ -25,6 +25,7 @@ _Manipulating attention in the AI age._
 - [Can we do it on purpose?](#can-we-do-it-on-purpose)
 - [One model: fit the task to your energy](#one-model-fit-the-task-to-your-energy)
 - [Three rooms](#three-rooms)
+- [A Larry for every page](#a-larry-for-every-page)
 - [An attention firewall](#an-attention-firewall)
 - [The won't-touch list](#the-wont-touch-list)
 - [Where I'd use it](#where-id-use-it)
@@ -137,6 +138,16 @@ I don't know if it makes sense to have separate tasks, but this is something abo
 - **Study: where I try to learn new stuff.** Open attention, nothing due. This is where I'm accreting knowledge, and the [explainers](/explainers) are what piles up.
 
 Things move between them. Something learned in the study becomes an idea for the workshop, and what the workshop starts goes to the cockpit to be run. A question too big for the cockpit goes back to the workshop.
+
+## A Larry for every page
+
+I'm walking around [a 3D Enterprise somebody built](https://42-decks.vercel.app/ship/bridge-corridor), and I wonder: are there really dolphins in TNG? Normally that's a new tab, a search, and I'm gone. With [Larry](/larry) on every page, we can share and talk about anything I'm looking at. I ask right there, he already knows which page I mean, and the answer shows up next to it.
+
+{% include blob_image.html src="blog/larry-every-page-dolphins.webp" alt="A cutaway 3D view of a corridor on the Enterprise, with a chat panel over the corner: I ask 'Are there really dolphins in TNG?' and Larry answers that the technical manual lists twelve, but you never see them" %}
+
+_I never left the ship. And yes, there are twelve dolphins._
+
+A curious question is a small exit, and behind every exit there's a feed. Now I get to be curious without leaving.
 
 ## An attention firewall
 
