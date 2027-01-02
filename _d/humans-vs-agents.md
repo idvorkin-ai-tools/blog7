@@ -93,6 +93,8 @@ I still try to credit people, and I pay creators directly when I can.
 
 But sludge took somebody an afternoon to write, and slop takes a second.
 
+**And maybe they haven't tried the latest models.** They're incredible. If what you remember is the emoji-laden stuff from a couple of years ago, try again. That's a bloomer talking, and a good model in lazy hands still makes slop.
+
 ## Thinking less
 
 **This one isn't new either.** Since the dawn of time there have been people who want to dive really deep and understand everything, and people who don't. When I finished engineering school in Canada, we had a ceremony for it, the [Ritual of the Calling of an Engineer](https://en.wikipedia.org/wiki/Iron_Ring). What I remember is that as engineers, we're responsible for deeply understanding the world, to make sure it works correctly. We take that on for everybody who doesn't. You get [an iron ring](/Canadian-Spotting) to remember it by. Kipling wrote the ritual, and his poem [The Sons of Martha](https://en.wikipedia.org/wiki/The_Sons_of_Martha) is about the people who take it on. So the people who go deep will keep going deep, and the people who don't, won't. That's just how it's going to be.
