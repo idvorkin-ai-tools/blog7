@@ -25,6 +25,12 @@ table shows under its words. {% endcomment %}
     border-color: #1f4e79;
     color: #fff;
   }
+  @media (max-width: 480px) {
+    table.switched :is(th, td) {
+      padding-left: 4px;
+      padding-right: 4px;
+    }
+  }
 </style>
 <div
   class="table-switch"
@@ -47,6 +53,10 @@ table shows under its words. {% endcomment %}
         if (!table || !(table.matches("table") || table.querySelector("table")))
           break;
         tables.push({ words: at, table });
+        (table.matches("table")
+          ? table
+          : table.querySelector("table")
+        ).classList.add("switched");
         at = table.nextElementSibling;
       }
       if (tables.length < 2) continue;
