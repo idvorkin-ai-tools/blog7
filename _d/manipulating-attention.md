@@ -148,7 +148,13 @@ Steve Yegge's answer is [the Yes-No Machine](https://steve-yegge.medium.com/meet
 - **With something to look at.** A picture, a video or a live demo, not a code diff.
 - **Already checked.** Another model attacks it first: "This is protecting your attention by spending a few extra tokens to catch honest mistakes."
 
-That's what I want from [my cockpit](/ai-cockpit) too. But look at the levers: one small piece, the next one already there, no end. Yegge calls it "my new addiction", and 207 questions were waiting when he finished writing. A firewall decides what gets in. I still have to decide [when to stop](#how-it-goes-wrong).
+This is kind of the mental model for [Infinitary](/infinitary), and I'm playing with it in [Larry](/larry) as well:
+
+- **Infinitary:** I talk to one first mate, and the crew works behind it. What needs me comes back as [a stack of cards](https://docs.getinfinitary.com/cards-and-decisions/), one at a time.
+- **Larry:** he has cards too, but mostly we chat, so more gets through. I had him sort the 78 things waiting for me, and only 40 really needed me. Each question should cost [the least attention that still gets it right](/creating-at-the-speed-of-thought#right-size-the-attention).
+- **Where I meet both:** [the cockpit](#three-rooms). The workshop and the study should stay quiet, because the questions wait in there.
+
+But look at the levers: one small piece, the next one already there, no end. Yegge calls it "my new addiction", and 207 questions were waiting when he finished writing. A firewall decides what gets in. I still have to decide [when to stop](#how-it-goes-wrong).
 
 ## The won't-touch list
 
