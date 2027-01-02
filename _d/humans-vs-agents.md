@@ -39,7 +39,6 @@ Here are the arguments I keep having: it drinks the rivers dry, raises the power
 - [Slop](#slop)
 - [Thinking less](#thinking-less)
 - [Trusting agents](#trusting-agents)
-- [Where I land](#where-i-land)
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
@@ -74,11 +73,13 @@ If it's true, it's the worst one on this page. Nobody becomes an expert without 
 
 ## Stolen work
 
-**They didn't ask.** That part is simply true. Anthropic downloaded over seven million pirated books. A judge said training on books was fair use, but [keeping the pirated ones wasn't](https://storage.courtlistener.com/recap/gov.uscourts.cand.434709/gov.uscourts.cand.434709.231.0_4.pdf), and the company settled for $1.5 billion, [about $3,000 a book](https://www.npr.org/2025/09/05/nx-s1-5529404/anthropic-settlement-authors-copyright-ai).
+**Hold on, this isn't new.** Since the dawn of time we've been taking content and changing it. Writers learn by reading, and bands start with covers. So learning from other people's work seems totally reasonable to me. It doesn't seem broken.
 
-**Whether training itself is legal is still open.** No US appeals court has ruled on it for the kind of AI I use, as far as I could find.
+**What's new is how much, and how they got it.** They didn't ask. Anthropic downloaded over seven million pirated books. A judge said training on books was fair use, but [keeping the pirated ones wasn't](https://storage.courtlistener.com/recap/gov.uscourts.cand.434709/gov.uscourts.cand.434709.231.0_4.pdf), and the company settled for $1.5 billion, [about $3,000 a book](https://www.npr.org/2025/09/05/nx-s1-5529404/anthropic-settlement-authors-copyright-ai). No US appeals court has ruled on training itself for the kind of AI I use, as far as I could find.
 
-My take hasn't moved: I don't know, I try to credit people, and I pay creators directly when I can.
+**Then should you be allowed to distill?** Distilling is training your AI on the answers of a better one. To me that looks like what the labs did with everybody's work in the first place. But they forbid it: OpenAI says you can't ["use Output to develop models that compete with OpenAI"](https://openai.com/policies/row-terms-of-use/), and [Anthropic's terms](https://www.anthropic.com/legal/commercial-terms) say about the same. Anthropic does call distilling ["a widely used and legitimate training method"](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks). It was objecting to three Chinese labs that it says used 24,000 fake accounts to do it. Fake accounts are a fair complaint. But a lab telling others not to learn from its work is a little funny. And yes, the AI that helped me write this is theirs.
+
+I still try to credit people, and I pay creators directly when I can.
 
 ## Slop
 
@@ -86,11 +87,17 @@ My take hasn't moved: I don't know, I try to credit people, and I pay creators d
 
 **Somebody has to read it.** The people behind curl, which is in nearly everything, stopped paying for bug reports because the fake ones buried them: ["Not even one in twenty was real."](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/)
 
-[Human sludge](/ai-faq#ai-slop-vs-human-sludge) was here first. But sludge took somebody an afternoon to write, and slop takes a second.
+**Human sludge was here first.** From [AI Slop vs. Human Sludge](/chow#ai-slop-vs-human-sludge):
+
+> "Humans produce low-density garbage without any AI help ... The bar isn't 'as good as a human.' The bar is 'as good as the actual content humans produce' - and that bar is surprisingly low."
+
+But sludge took somebody an afternoon to write, and slop takes a second.
 
 ## Thinking less
 
-**It depends on who does the work.** High school students who practiced math with plain GPT-4 did 48% better while they had it. When it was taken away, they did [17% worse than students who never had it](https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/). A version that gave hints and not answers mostly avoided that.
+**This one isn't new either.** Since the dawn of time there have been people who want to dive really deep and understand everything, and people who don't. When I finished engineering school in Canada, we had a ceremony for it, the [Ritual of the Calling of an Engineer](https://en.wikipedia.org/wiki/Iron_Ring). What I remember is that as engineers, we're responsible for deeply understanding the world, to make sure it works correctly. We take that on for everybody who doesn't. You get [an iron ring](/Canadian-Spotting) to remember it by. Kipling wrote the ritual, and his poem [The Sons of Martha](https://en.wikipedia.org/wiki/The_Sons_of_Martha) is about the people who take it on. So the people who go deep will keep going deep, and the people who don't, won't. That's just how it's going to be.
+
+**The worry is the ones still learning.** It depends on who does the work. High school students who practiced math with plain GPT-4 did 48% better while they had it. When it was taken away, they did [17% worse than students who never had it](https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/). A version that gave hints and not answers mostly avoided that.
 
 Another study found the same split the other way around: students who used AI as a tutor [still knew more a week later](https://arxiv.org/abs/2607.08849), and the gain faded for those who let it write for them.
 
@@ -101,7 +108,3 @@ This is the one I watch in myself. [The struggle was the point](/ai-faq#am-i-out
 **This complaint is right.** An agent can't reliably tell my orders from a stranger's text on a page it reads. In a public contest, [all 13 top models were fooled](https://arxiv.org/abs/2603.15714), between 0.5% and 8.5% of the time. Britain's cyber agency says this kind of attack ["may never be totally mitigated"](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection).
 
 That's why I think [Apple's scariest dialog](/apple-vs-agents) is right to scare me. [Amazon's reason](/amazon-vs-agents#whats-in-it-for-amazon) for blocking my agent is this one too, with its own interests on top.
-
-## Where I land
-
-I'm still a bloomer. But I'd stop arguing about the glass of water. The better questions are who pays for the power lines, who hires the beginners, who pays the writers, and who holds the keys.
