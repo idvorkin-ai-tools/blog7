@@ -202,7 +202,7 @@ This injects invalid or unexpected input data into the API and tries to crash th
 
 ### Cost of tests vs cost of development
 
-Slow tests get skipped, and useless ones get trusted. [Useless Tests](/useless-tests) is what we found when a full run took six hours.
+Tests pile up, and every run gets slower. [Test Bloat](/test-bloat) is what we found when a full run took six hours.
 
 ### Cost to change the tests
 
