@@ -8,9 +8,7 @@ tags:
   - creating at the speed of thought
 ---
 
-Everyone can code now, except they can't. I'm a coder, so I look at vibe coding and it's amazing, AI can do anything. Then I try the same thing in 3D printing, where I'm the novice, and I can see where people get stuck. So why can't a novice [create at the speed of thought](/creating-at-the-speed-of-thought), and how do you get them there as fast as possible?
-
-The vibe novice is about being able to vibe code in a domain I know nothing about. Having AI teach me a concept, like quantum computing, is a different thing. I call that [vibe learning](/explainers#vibe-learning).
+The promise is everyone can code now. Except they can't. The people saying that were coders, like me. But the reason they can code now is not that AI can do it. It's that they know how to do it, and AI can do it for them. If you don't know what you want to do, that doesn't work. I see it in 3D printing, where I'm the novice. So why can't a novice [create at the speed of thought](/creating-at-the-speed-of-thought), and how do you get them there as fast as possible?
 
 {% include ai-slop.html percent="90" %}
 
@@ -19,6 +17,7 @@ The vibe novice is about being able to vibe code in a domain I know nothing abou
 <!-- prettier-ignore-start -->
 <!-- vim-markdown-toc-start -->
 
+- [Novice, learning, explaining](#novice-learning-explaining)
 - [Vibe coding was free for me](#vibe-coding-was-free-for-me)
 - [The machine has dials](#the-machine-has-dials)
 - [Copy, choose, create](#copy-choose-create)
@@ -29,6 +28,20 @@ The vibe novice is about being able to vibe code in a domain I know nothing abou
 
 <!-- vim-markdown-toc-end -->
 <!-- prettier-ignore-end -->
+
+## Novice, learning, explaining
+
+There are three things here, and they're easy to mix up:
+
+| What                                               | What I'm after                                        | I have it when   |
+| -------------------------------------------------- | ----------------------------------------------------- | ---------------- |
+| **[Vibe explaining](/explainers#vibe-explaining)** | Working with AI to get a much better explanation      | It clicks        |
+| **[Vibe learning](/explainers#vibe-learning)**     | Knowledge, like how quantum computing works           | I understand it  |
+| **Vibe novice**                                    | Making something in a new domain where I know nothing | The thing exists |
+
+They feed each other. A better explanation makes the learning faster, and some learning probably comes before being a vibe novice. It goes back the other way too: I try to make something, get stuck, and now I know what I need explained. Together they're part of my [enabling environment](/enable#completing-tasks-vs-getting-smarterstronger): I want AI to make me stronger, not only to do the task.
+
+This post is about the last one.
 
 ## Vibe coding was free for me
 
@@ -66,7 +79,7 @@ This is where I think AI can move you along. You can use [AI to train you](/ai-o
 
 The details probably change with the domain.
 
-Say I don't know anything about quantum physics. How are you going to teach it to me when I don't even know what to ask? People who make courses have to think about that. Maybe AI could start by giving me a lot of quick true/false questions. I'd like to figure this out, because my own [explainers](/explainers) aren't usually great. That's the [vibe learning](/explainers#vibe-learning) half of the problem.
+Say I don't know anything about quantum physics. How are you going to teach it to me when I don't even know what to ask? People who make courses have to think about that. Maybe AI could start by giving me a lot of quick true/false questions. I'd like to figure this out, because my own [explainers](/explainers) aren't usually great. That's the [vibe explaining](/explainers#vibe-explaining) part of the problem.
 
 ## You still need the reps
 
