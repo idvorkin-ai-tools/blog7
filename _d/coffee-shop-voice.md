@@ -2,13 +2,14 @@
 layout: post
 title: "Voice Calls in a Coffee Shop: Two Problems, Not One"
 permalink: /coffee-shop-voice
+excerpt: "I talk to my agents on a voice call, and I finally solved doing it in a coffee shop. It's really two problems: the noise, and the other people."
 imagefeatureblob: blog/igor-mic-clip-glasses.webp
 tags:
   - ai
   - how igor chops
 ---
 
-I talk to my agents on a [voice call](/creating-at-the-speed-of-thought#two-channels-at-once), but in a coffee shop [I can't use voice](/how-igor-chops#the-coffee-shop). It's really two problems: the noise, and the other people. They need different fixes.
+I talk to my agents on a [voice call](/creating-at-the-speed-of-thought#two-channels-at-once), but <del>in a coffee shop [I can't use voice](/how-igor-chops#the-coffee-shop)</del> I finally solved this problem. It's really two problems: the noise, and the other people. They need different fixes.
 
 {% include blob_image_float_right.html src="blog/igor-mic-clip-glasses.webp" alt="Igor in rainbow glasses with a red 3D printed clip on the arm, holding a small white microphone beside the cheek" %}
 
@@ -22,19 +23,24 @@ I talk to my agents on a [voice call](/creating-at-the-speed-of-thought#two-chan
 
 ## What I've tried: hardware
 
-1. **A mic closer to me, on USB and not Bluetooth.** When an app opens the mic on my AirPods, they drop into Bluetooth's hands-free mode, and the noise removal eats the start of short words. My "twelve" came out as "of". You can hear it in [When AirPods eat your words](https://idvorkin-ai-tools.github.io/airpods-mic-explainer/): zero usable answers on the AirPods, and whole words from a USB mic.
-2. **A lapel mic clipped to my shirt.** [Much better](/ai-cockpit#the-mic-matters-more-than-i-thought), but even that's not good enough. It still picks up other people.
-3. **A mic clipped to my glasses.** So I 3D printed a clip that moves the mic up from my shirt to beside my face. The closer it is, the louder I am next to everybody else. It's tight, but that's fine, and it fits surprisingly well. I've only tried the fit at home. The coffee shop is next.
+1. **AirPods.** They don't work for this. When an app opens their mic, they drop into Bluetooth's hands-free mode, and the noise removal eats the start of short words. My "twelve" came out as "of". You can hear it in [When AirPods eat your words](https://idvorkin-ai-tools.github.io/airpods-mic-explainer/): zero usable answers on the AirPods, and whole words from a USB mic.
+2. **My laptop's own mic.** It's too far from my mouth, so the room is almost as loud as I am. In the coffee shop my voice stood only 7 dB above the room, against 33 dB on my wireless mic. I said 21 words, and the speech recognizer got seven: "Okay, you can go and stop recording."
+3. **A lapel mic clipped to my shirt, on USB.** [Much better](/ai-cockpit#the-mic-matters-more-than-i-thought), but even that's not good enough. It still picks up other people.
+4. **A mic clipped to my glasses.** So I 3D printed a clip that moves the mic up from my shirt to beside my face. The closer it is, the louder I am next to everybody else. It's tight, but that's fine, and it fits surprisingly well.
 
 Here's the design: the longest arm should put the mic 5.5 cm from my mouth. In the picture of me it's still hanging by my ear, so I need to turn it forward.
 
 <img src="https://github.com/idvorkin/blob/raw/master/blog/mic-clip-glasses-design.webp" alt="Drawing of the mic clip on glasses from the side and the front: an arm from the temple to beside the mouth, turning in steps of 15 degrees, with the mic 5.5 cm from the mouth on the longest arm" style="max-width:100%;width:420px;height:auto;border-radius:4px;" />
+
+One more thing that helps my ears, not the mic: background music. It's nice being able to have it playing while I'm on the call, and it helps deal with some of the background noise. It plays quietly in my AirPods, under the call.
 
 I'm a little obsessed with this, so I built [Audio Debugger](https://github.com/idvorkin/audio-debugger) to record all my mics at once and score them:
 
 <img src="https://github.com/idvorkin/blob/raw/master/blog/audio-debugger-mic-compare.webp" alt="Audio Debugger comparing four mics recorded at once: S70 on USB scores 100, the MacBook Air mic 97, AirPods 95 with 7 dropouts, and Private Mic 85 with 23, above their waveforms and spectrum" style="max-width:100%;height:auto;border-radius:4px;" />
 
 The mic on my glasses (the S70) won with no dropouts. My AirPods were the loudest over the noise, but they dropped bits of speech and lose everything above 12 kHz. This was at home, with nobody else talking, so it says nothing yet about problem two.
+
+Then I did it in the coffee shop. My wireless mic scored 94 of 100, and my laptop's own mic 47. [Talking to my agents in a noisy coffee shop](/coffee-shop-mics) lets you switch between three of my mics in the middle of a word, and shows how to try it with yours.
 
 ## What I've tried: software
 
