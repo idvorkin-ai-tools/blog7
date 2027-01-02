@@ -6,6 +6,7 @@ tags:
   - ai
   - tools
   - how
+  - creating at the speed of thought
 redirect_from:
   - /explorable-explanations
   - /interactive-explanations
@@ -20,6 +21,7 @@ You don't really understand something until you can play with it. That's the pre
 <!-- vim-markdown-toc-start -->
 
 - [Vibe Learning](#vibe-learning)
+- [Vibe Explaining](#vibe-explaining)
 - [Why Now: AI Changed Everything](#why-now-ai-changed-everything)
   - [AI Makes Explainers Trivially Easy to Build](#ai-makes-explainers-trivially-easy-to-build)
   - [AI Makes Explainers Critically Necessary](#ai-makes-explainers-critically-necessary)
@@ -43,7 +45,13 @@ You don't really understand something until you can play with it. That's the pre
 
 Vibe learning is having AI teach me concepts. For example, being able to understand quantum computing, or some new math stuff I don't understand. An explainer is a good way to do it, because I can play with the idea instead of just reading about it.
 
-It's not the same as being [the vibe novice](/vibe-novice). There I'm vibe coding in a domain I know nothing about, like 3D printing, and I want to make something. With vibe learning I want to understand something.
+It's not the same as being [the vibe novice](/vibe-novice#novice-learning-explaining). There I'm in a domain I know nothing about, like 3D printing, and I want to make something. With vibe learning I want to understand something, and that probably comes first.
+
+## Vibe Explaining
+
+Vibe explaining is working with AI to get a much better explanation. The first one is rarely the one that clicks, so I say where I got lost, ask for a picture or something to play with, and go again. An explainer is what's left when it works, and then it can help somebody else learn too.
+
+Both are part of [creating at the speed of thought](/creating-at-the-speed-of-thought#output). AI is fast. Getting what it made into my head is the slow part.
 
 ## Why Now: AI Changed Everything
 
