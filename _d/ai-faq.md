@@ -34,7 +34,7 @@ Questions I keep getting asked about AI, and my current (probably wrong) answers
   - [Who decides what AI should say?](#who-decides-what-ai-should-say)
   - [Whose biases are baked in?](#whose-biases-are-baked-in)
   - [What about copyright?](#what-about-copyright)
-- [Where Is This Going?](#where-is-this-going)
+- [What Are All the Things People Are Worried About?](#what-are-all-the-things-people-are-worried-about)
   - [How fast is this moving?](#how-fast-is-this-moving)
   - [What about AI's environmental impact?](#what-about-ais-environmental-impact)
 - [Hot Takes](#hot-takes)
@@ -126,7 +126,15 @@ AI trains on copyrighted material and can reproduce it. Pro-creator: it's theft.
 
 **My take:** Genuinely uncertain. Try to cite and attribute. Support creators directly.
 
-## Where Is This Going?
+<a id="where-is-this-going"></a>
+
+## What Are All the Things People Are Worried About?
+
+It got long enough for three posts:
+
+- [Humans vs Agents](/humans-vs-agents): water, power bills, jobs, stolen work, slop, and which of the complaints hold up.
+- [Apple's Scariest Dialog](/apple-vs-agents): your Mac warns you about your own agent.
+- [Amazon vs Agents](/amazon-vs-agents): it won't let mine shop.
 
 ### How fast is this moving?
 
@@ -138,7 +146,7 @@ The [Situational Awareness](https://situational-awareness.ai/) essays argue AGI 
 
 I used to say here that each ChatGPT query uses 500 ml of water. That was wrong: the study said half a liter for [10 to 50 answers](https://arxiv.org/abs/2304.03271), and newer models use far less. Google measures [about five drops](https://arxiv.org/abs/2508.15734) per question.
 
-The water question that's left is where the data centers stand: [2/3 of new ones](https://www.brookings.edu/articles/ai-data-centers-and-water/) are in water-stressed areas. It's the _wrong water in the wrong place_. Power bills are a better complaint. See [Humans vs Agents](/humans-vs-agents) for both, and five more.
+The water question that's left is where the data centers stand: [2/3 of new ones](https://www.brookings.edu/articles/ai-data-centers-and-water/) are in water-stressed areas. It's the _wrong water in the wrong place_. Power bills are a better complaint. See [Humans vs Agents](/humans-vs-agents) for both.
 
 ## Hot Takes
 
