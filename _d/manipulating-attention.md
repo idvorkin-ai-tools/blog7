@@ -25,6 +25,7 @@ _Manipulating attention in the AI age._
 - [Can we do it on purpose?](#can-we-do-it-on-purpose)
 - [One model: fit the task to your energy](#one-model-fit-the-task-to-your-energy)
 - [Three rooms](#three-rooms)
+- [An attention firewall](#an-attention-firewall)
 - [The won't-touch list](#the-wont-touch-list)
 - [Where I'd use it](#where-id-use-it)
 - [How it goes wrong](#how-it-goes-wrong)
@@ -136,6 +137,18 @@ I don't know if it makes sense to have separate tasks, but this is something abo
 - **Study: where I try to learn new stuff.** Open attention, nothing due. This is where I'm accreting knowledge, and the [explainers](/explainers) are what piles up.
 
 Things move between them. Something learned in the study becomes an idea for the workshop, and what the workshop starts goes to the cockpit to be run. A question too big for the cockpit goes back to the workshop.
+
+## An attention firewall
+
+My attention is what runs out, not the agents, so it's worth guarding. Agents are bad at that. They show me everything they do, and most of it I don't need.
+
+Steve Yegge's answer is [the Yes-No Machine](https://steve-yegge.medium.com/meet-the-yes-no-machine-62c8fa57ea01) ([my short version](https://idvorkin-ai-tools.github.io/yegge-field-map/ai/yes-no-machine.html)). His agents sit in another room, and everything goes through what he calls an attention firewall, a term he got from Adam Stacoviak: "Only curated information emerges." What gets through:
+
+- **One small question at a time.** He says yes or no, 100 to 200 times a day.
+- **With something to look at.** A picture, a video or a live demo, not a code diff.
+- **Already checked.** Another model attacks it first: "This is protecting your attention by spending a few extra tokens to catch honest mistakes."
+
+That's what I want from [my cockpit](/ai-cockpit) too. But look at the levers: one small piece, the next one already there, no end. Yegge calls it "my new addiction", and 207 questions were waiting when he finished writing. A firewall decides what gets in. I still have to decide [when to stop](#how-it-goes-wrong).
 
 ## The won't-touch list
 
